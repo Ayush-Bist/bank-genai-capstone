@@ -137,4 +137,4 @@ Every error is a structured JSON body `{error: {status, code, message, correlati
 docker compose run --rm ai-assistant-service pytest -q
 ```
 
-> 📸 FILL AFTER RUN: screenshot the pytest output (all tests passed) for the report.
+Result on 2026-12-04: **46 passed** (screenshot S37 in `docs/Evidence-Report.docx`).

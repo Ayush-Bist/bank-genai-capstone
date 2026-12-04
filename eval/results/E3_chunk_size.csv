@@ -1,0 +1,10 @@
+date,id,type,chunk_size,overlap,response_type,correct,behaviour_ok,retrieval_hit,citation_ok,format_valid,top_score,prompt_tokens,completion_tokens,total_tokens,cost_usd,latency_ms,answer
+2026-12-04,Q01,answerable,300,60,rag_answer,1,1,1,1,True,0.7399,1779,75,1854,0.00064032,1035.2,"The required minimum monthly average balance for a savings account at a metro branch is INR 7,500."
+2026-12-04,Q03,answerable,300,60,rag_answer,1,1,1,1,True,0.8118,1780,63,1843,0.00063213,1305.7,You can raise a dispute within 75 days from the date of the statement on which the transaction first appears.
+2026-12-04,Q07,answerable,300,60,rag_answer,1,1,1,1,True,0.6366,1584,145,1729,0.00062567,3617.5,"If you report a stolen card within 5 working days, your maximum liability is INR 12,500."
+2026-12-04,Q01,answerable,600,80,rag_answer,1,1,1,1,True,0.7399,1779,79,1858,0.00064316,788.1,"The required minimum monthly average balance for a savings account at a metro branch is INR 7,500."
+2026-12-04,Q03,answerable,600,80,rag_answer,1,1,1,1,True,0.8118,1780,63,1843,0.00063213,609.4,You can raise a dispute within 75 days from the date of the statement on which the transaction first appears.
+2026-12-04,Q07,answerable,600,80,rag_answer,1,1,1,1,True,0.6366,1584,106,1690,0.00059798,821.6,"If you report a stolen card within 5 working days, your maximum liability is INR 12,500."
+2026-12-04,Q01,answerable,1000,120,rag_answer,1,1,1,1,True,0.7399,1779,73,1852,0.0006389,626.7,"The minimum balance for a regular savings account at a metro branch is INR 7,500."
+2026-12-04,Q03,answerable,1000,120,rag_answer,1,1,1,1,True,0.8118,1780,63,1843,0.00063213,615.0,You can raise a dispute within 75 days from the date of the statement on which the transaction first appears.
+2026-12-04,Q07,answerable,1000,120,rag_answer,1,1,1,1,True,0.6366,1584,77,1661,0.00057739,500.7,"If you report a stolen card within 5 working days, your maximum liability is INR 12,500."

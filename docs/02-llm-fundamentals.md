@@ -61,16 +61,16 @@ Guardrail refusals, injection blocks and "not found" answers cost about $0 in ch
 
 ### Measured values (from the token logs)
 
-> ✍️ FILL AFTER RUN: call `GET /ai/usage/summary` (ADMIN) or run `scripts/export_evidence.py`, then copy the numbers below. 📸 Screenshot the JSON response.
+Measured on 2026-12-04 from `GET /ai/usage/summary` (audit log of all assistant requests made while testing; evidence S40):
 
 | Metric | Value |
 |---|---|
-| Requests in the audit log | ✍️ |
-| Requests that called the LLM | ✍️ |
-| Avg prompt tokens per LLM request | ✍️ |
-| Avg completion tokens per LLM request | ✍️ |
-| Cost per 1,000 questions (LLM-answered) | ✍️ $ |
-| Cost per 1,000 questions (all requests) | ✍️ $ |
+| Requests in the audit log | 104 |
+| Requests that called the LLM | 71 (the other 33 were refused, blocked, escalated, rate-limited or stopped by the threshold before any LLM call) |
+| Avg prompt tokens per LLM request | 1,726 |
+| Avg completion tokens per LLM request | 108 (includes gpt-oss reasoning tokens) |
+| Cost per 1,000 questions (LLM-answered) | $0.65 |
+| Cost per 1,000 questions (all requests) | $0.44 |
 | Model and price used | Groq openai/gpt-oss-120b, $0.33 / $0.71 per 1M (embeddings local, $0) |
 
-**How the token logs changed a design decision** (viva question). ✍️ FILL AFTER RUN, for example: "the few-shot examples add about N prompt tokens per call, roughly X% of the cost, but E1 showed they improve format compliance, so we kept them; E4 showed top-k 8 doubles prompt tokens without improving accuracy, so we chose 4."
+**How the token logs changed a design decision** (viva question). The `llm_call` logs showed that gpt-oss-120b's hidden reasoning tokens are counted in `completion_tokens`, so the original `max_tokens = 500` left too little room on some transaction explanations. We raised `MAX_OUTPUT_TOKENS` to 1200, set `REASONING_EFFORT=low` and checked the logs again: 118 calls, `finish_reason` never `length`, at most 333 completion tokens. The logs also showed that the three few-shot examples in prompt v2 add about 300 prompt tokens per call (+33 %); E1 showed v1 and v2 equally accurate on the test subset, and we kept v2 for its safer not-found and injection behaviour, accepting about $0.0001 more per question. E4 showed top-k 8 adds 41 % prompt tokens with no accuracy gain, so top-k stays at 4.

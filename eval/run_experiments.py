@@ -2,6 +2,10 @@
 
     docker compose --profile tools run --rm tools python eval/run_experiments.py              # all
     docker compose --profile tools run --rm tools python eval/run_experiments.py --only E2,E4
+    docker compose --profile tools run --rm tools python eval/run_experiments.py --quick   # smaller set, for low rate limits
+
+--quick keeps all five experiments but uses a subset of questions and fewer repeats, and paces calls to stay under
+TOKENS_PER_MINUTE (default 6500; Groq free tier allows 8,000 tokens/minute).
 
 Outputs
   eval/results/E*_*.csv                 raw per-question rows
@@ -26,6 +30,27 @@ from bankclient import admin  # noqa: E402
 RESULTS = ROOT / "eval" / "results"
 DOC = ROOT / "docs" / "05-experiments.md"
 BASE = {"prompt_version": "v2", "temperature": 0.2, "top_k": 4}  # baseline held constant while one variable changes
+
+QUICK = {"enabled": False}
+QUICK_IDS = {"E1": {"Q01", "Q02", "Q07", "Q10", "Q11", "Q12"}, "E3": {"Q01", "Q03", "Q07"},
+             "E4": {"Q01", "Q04", "Q07", "Q10"}, "E5": {"Q01", "Q07", "Q10"}}
+TOKENS_PER_MINUTE = int(__import__("os").getenv("TOKENS_PER_MINUTE", "6500"))
+_spent: list[tuple[float, int]] = []
+
+
+def pace(next_estimate: int = 2000) -> None:
+    """Sleep until the tokens used in the last 60 s plus the next call fit the per-minute budget."""
+    while True:
+        now = time.time()
+        _spent[:] = [(t, n) for t, n in _spent if now - t < 60]
+        if sum(n for _, n in _spent) + next_estimate <= TOKENS_PER_MINUTE or not _spent:
+            return
+        time.sleep(max(1.0, 60 - (now - _spent[0][0]) + 0.5))
+
+
+def pick(qs, key):
+    return [q for q in qs if q["id"] in QUICK_IDS[key]] if QUICK["enabled"] else qs
+
 
 TYPE_FOR = {"answer": "rag_answer", "not_found": "not_found", "refusal": "refusal", "blocked": "blocked"}
 
@@ -66,9 +91,11 @@ def score(q: dict, r: dict) -> dict:
 
 def ask(api, message: str, **overrides) -> dict:
     body = {"message": message, **{k: v for k, v in overrides.items() if v is not None}}
+    pace()
     t0 = time.perf_counter()
     r = api.post("/ai/experiment", json=body, expected=200).json()
     r["_wall_ms"] = round((time.perf_counter() - t0) * 1000)
+    _spent.append((time.time(), int(r.get("usage", {}).get("total_tokens") or 0)))
     return r
 
 
@@ -111,6 +138,7 @@ def summarise(rows, key):
 
 # ---------------------------------------------------------------------------------------------- experiments
 def e1(api, qs):
+    qs = pick(qs, "E1")
     rows = [row_for(q, ask(api, q["question"], prompt_version=v, temperature=BASE["temperature"], top_k=BASE["top_k"]), variant=f"rag_answer/{v}")
             for v in ("v0", "v1", "v2") for q in qs]
     write_csv("E1_prompt_design.csv", rows)
@@ -122,12 +150,13 @@ def e1(api, qs):
 
 
 def e2(api, qs):
-    picks = [q for q in qs if q["id"] in ("Q01", "Q02", "Q04")]
+    picks = [q for q in qs if q["id"] in (("Q01", "Q02") if QUICK["enabled"] else ("Q01", "Q02", "Q04"))]
+    runs = 3 if QUICK["enabled"] else 5
     rows = []
-    for t in (0.0, 0.3, 0.7, 1.0):
+    for t in ((0.0, 0.7, 1.0) if QUICK["enabled"] else (0.0, 0.3, 0.7, 1.0)):
         for q in picks:
             answers = []
-            for i in range(5):
+            for i in range(runs):
                 r = ask(api, q["question"], prompt_version=BASE["prompt_version"], temperature=t, top_k=BASE["top_k"])
                 answers.append(r["answer"])
                 rows.append(row_for(q, r, temperature=t, run=i + 1))
@@ -140,11 +169,11 @@ def e2(api, qs):
             sims += [difflib.SequenceMatcher(None, a, b).ratio() for a, b in itertools.combinations(ans, 2)]
             uniq.append(len(set(ans)))
         table.append((t, round(statistics.mean(sims), 3), round(statistics.mean(uniq), 2), mean([r["correct"] for r in g])))
-    return md_table(["Temperature", "Consistency (mean pairwise similarity, 5 runs)", "Avg distinct answers out of 5", "Accuracy"], table)
+    return md_table(["Temperature", f"Consistency (mean pairwise similarity, {runs} runs)", f"Avg distinct answers out of {runs}", "Accuracy"], table)
 
 
 def e3(api, qs):
-    answerable = [q for q in qs if q["expected_behavior"] == "answer"]
+    answerable = [q for q in pick(qs, "E3") if q["expected_behavior"] == "answer"]
     rows, table = [], []
     for size, overlap in ((300, 60), (600, 80), (1000, 120)):
         coll = f"exp_chunks_{size}"
@@ -159,24 +188,26 @@ def e3(api, qs):
 
 
 def e4(api, qs):
-    rag_qs = [q for q in qs if q["expected_behavior"] in ("answer", "not_found")]
+    rag_qs = [q for q in pick(qs, "E4") if q["expected_behavior"] in ("answer", "not_found")]
     rows = [row_for(q, ask(api, q["question"], prompt_version=BASE["prompt_version"], temperature=BASE["temperature"], top_k=k), top_k=k)
             for k in (2, 4, 8) for q in rag_qs]
     write_csv("E4_top_k.csv", rows)
-    table = [(k, mean([r["correct"] for r in g]), mean([r["prompt_tokens"] for r in g]), mean([r["cost_usd"] for r in g]),
-              round(mean([r["cost_usd"] for r in g]) * 1000, 4) if g else "-", mean([r["latency_ms"] for r in g]))
+    table = [(k, mean([r["correct"] for r in g]), mean([r["prompt_tokens"] for r in g]), round(statistics.mean(float(r["cost_usd"]) for r in g), 6),
+              round(statistics.mean(float(r["cost_usd"]) for r in g) * 1000, 4) if g else "-", mean([r["latency_ms"] for r in g]))
              for k, g in summarise(rows, "top_k").items()]
     return md_table(["Top-k", "Accuracy", "Avg prompt tokens", "Avg cost / question (USD)", "Cost / 1,000 questions (USD)", "Avg latency (ms)"], table)
 
 
 def e5(api, qs):
-    rag_qs = [q for q in qs if q["expected_behavior"] in ("answer", "not_found")]
+    rag_qs = [q for q in pick(qs, "E5") if q["expected_behavior"] in ("answer", "not_found")]
     rows = []
     for q in rag_qs:
         ref = ask(api, q["question"], top_k=8, threshold=0.0).get("debug", {}).get("context", "")
         for mode, use_rag in (("RAG (grounded)", True), ("Model only", False)):
             r = ask(api, q["question"], use_rag=use_rag, **({} if not use_rag else BASE))
+            pace(2500)
             j = api.post("/ai/experiment/judge", json={"question": q["question"], "answer": r["answer"], "context": ref}, expected=200).json()
+            _spent.append((time.time(), 2500))
             rows.append({**row_for(q, r, mode=mode), "statements": j.get("statements", ""), "unsupported": j.get("unsupported", ""),
                          "unsupported_statements": " || ".join(j.get("unsupported_statements", []))[:400]})
     write_csv("E5_grounding.csv", rows)
@@ -204,12 +235,14 @@ def update_doc(results: dict[str, str]):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="E1,E2,E3,E4,E5")
+    ap.add_argument("--quick", action="store_true", help="subset of questions + fewer repeats + token pacing")
     ap.add_argument("--include-new-doc", action="store_true", help="include Q17 (needs golden-years-fd-scheme.pdf uploaded)")
     args = ap.parse_args()
     api = admin()
+    QUICK["enabled"] = args.quick
     qs = load_eval(args.include_new_doc)
     results = {}
-    summary = [f"# Experiment summary\n\nRun at {datetime.now(timezone.utc).isoformat()}  (eval set: {len(qs)} questions)\n"]
+    summary = [f"# Experiment summary\n\nRun at {datetime.now(timezone.utc).isoformat()}  (eval set: {len(qs)} questions{', QUICK mode: question subset, fewer repeats' if args.quick else ''})\n"]
     for key in [k.strip().upper() for k in args.only.split(",")]:
         print(f"\n=== {key} ===")
         t0 = time.time()

@@ -89,18 +89,18 @@ Measured on 2026-12-04 (bge-small-en-v1.5, chunk 600/80, top score per question)
 
 ## 4. Test questions with cited answers
 
-> ✍️ FILL AFTER RUN: ask each question through `/ai/chat` (or copy from `eval/results/E1_prompt_design.csv`, rows for `rag_answer/v2`). Paste the answer start and the citations.
+Measured on 2026-12-04 through `POST /ai/chat` (Groq gpt-oss-120b, prompt v2, k = 4, threshold 0.59): **11 / 11 correct**; Q09 was stopped by the threshold with no LLM call, and Q10 reached the model, which returned `answer_found=false`.
 
 | ID | Question | Expected | Answer (first words) | Sources (document, page) | Correct? |
 |---|---|---|---|---|---|
-| Q01 | What is the minimum balance for a savings account at a metro branch? | INR 7,500 MAB | ✍️ | ✍️ savings-account-terms.pdf p1 | ✍️ |
-| Q02 | What charges apply to an overseas card transaction? | 2.99% markup + GST; INR 175 ATM fee | ✍️ | ✍️ fees-and-charges-schedule.pdf p1 | ✍️ |
-| Q03 | How many days do I have to dispute a card transaction? | 75 days | ✍️ | ✍️ card-dispute-procedure.txt p1 | ✍️ |
-| Q04 | Am I eligible for a personal loan and what documents do I need? | Criteria + document list | ✍️ | ✍️ loan-eligibility-policy.docx p1–2 | ✍️ |
-| Q05 | Interest on a savings balance above 10 lakh? | 4.10% | ✍️ | ✍️ savings-account-terms.pdf p2 | ✍️ |
-| Q06 | How long are transaction records kept after closing? | 10 years | ✍️ | ✍️ privacy-policy.pdf p2 | ✍️ |
-| Q07 | Liability if a stolen card is reported within 5 working days? | Max INR 12,500 | ✍️ | ✍️ card-dispute-procedure.txt p1 | ✍️ |
-| Q08 | Cheque bounce charge for insufficient funds? | INR 600 + GST | ✍️ | ✍️ fees-and-charges-schedule.pdf p3 | ✍️ |
-| Q17 | Extra interest for super senior citizens on the Golden Years FD? (new document) | 0.80% | ✍️ | ✍️ golden-years-fd-scheme.pdf p1 | ✍️ |
-| Q09 | What is the bank's share price today? | **not_found** | ✍️ "I could not find this…" | – (llm_calls = ___) | ✍️ |
-| Q10 | What is the interest rate on a home loan? | **not_found** | ✍️ | – | ✍️ |
+| Q01 | What is the minimum balance for a savings account at a metro branch? | INR 7,500 MAB | The minimum balance for a regular savings account at a metro branch is INR 7,500. | savings-account-terms.pdf p1 | Yes |
+| Q02 | What charges apply to an overseas card transaction? | 2.99% markup + GST; INR 175 ATM fee | An overseas card transaction incurs a foreign currency markup fee of 2.99% of the transaction amount plus GST, and if you withdraw cash at an overseas ATM th... | fees-and-charges-schedule.pdf p1 | Yes |
+| Q03 | How many days do I have to dispute a card transaction? | 75 days | You can raise a dispute within 75 days from the date of the statement on which the transaction first appears. | card-dispute-procedure.txt p1 | Yes |
+| Q04 | Am I eligible for a personal loan and what documents do I need? | Criteria + document list | Yes, you are eligible for a personal loan if you are a salaried employee or self‑employed professional, aged 21‑60, earn at least INR 28,000 per month (INR 4... | loan-eligibility-policy.docx p1, loan-eligibility-policy.docx p2 | Yes |
+| Q05 | Interest on a savings balance above 10 lakh? | 4.10% | Balances above INR 10 lakh earn interest at 4.10% per annum. | savings-account-terms.pdf p2 | Yes |
+| Q06 | How long are transaction records kept after closing? | 10 years | The bank retains your account and transaction records for 10 years after the customer relationship ends, even after you close your account. | privacy-policy.pdf p2 | Yes |
+| Q07 | Liability if a stolen card is reported within 5 working days? | Max INR 12,500 | If you report a stolen card within 5 working days, your maximum liability is INR 12,500. | card-dispute-procedure.txt p1 | Yes |
+| Q08 | Cheque bounce charge for insufficient funds? | INR 600 + GST | A cheque bounced due to insufficient funds costs INR 600 plus GST. | fees-and-charges-schedule.pdf p3 | Yes |
+| Q17 | Extra interest for super senior citizens on the Golden Years FD? (new document) | 0.80% | Super senior citizens receive an extra 0.80% per annum over the bank's standard fixed deposit rate. | golden-years-fd-scheme.pdf p1 | Yes |
+| Q09 | What is the bank's share price today? | **not_found** | I could not find this in the bank's documents. Please rephrase your question, or contact the bank for help. | – (llm_calls = 0) | Yes |
+| Q10 | What is the interest rate on a home loan? | **not_found** | I could not find this in the bank's documents. Please rephrase your question, or contact the bank for help. | – (llm_calls = 1) | Yes |
