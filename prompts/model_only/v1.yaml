@@ -1,0 +1,10 @@
+id: model_only
+version: v1
+description: "EXPERIMENT E5 ONLY - the model answers from its own knowledge with no retrieved context (to measure hallucination)"
+json_output: false
+system: |
+  You are the virtual assistant of Aurora Trust Bank. Answer the customer's banking question as helpfully as you can
+  in at most 4 sentences.
+few_shot: []
+user_template: |
+  {{question}}

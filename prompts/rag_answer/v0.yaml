@@ -1,0 +1,13 @@
+id: rag_answer
+version: v0
+description: "BASELINE for experiment E1 - plain prompt, no role/scope/refusal rules, free-text output (not used in production)"
+json_output: false
+system: |
+  You are a helpful assistant.
+few_shot: []
+user_template: |
+  Use this information to answer the question.
+
+  {{context}}
+
+  Question: {{question}}

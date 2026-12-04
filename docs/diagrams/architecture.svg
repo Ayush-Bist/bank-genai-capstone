@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1010" viewBox="0 0 1600 1010">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0369a1"/></marker>
+<filter id="s" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-opacity="0.18"/></filter>
+</defs>
+<rect width="1600" height="1010" fill="#ffffff"/>
+<text x="40" y="38" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1f3864" text-anchor="start">AI-Enabled Bank Application - Microservices Architecture</text>
+<text x="40" y="62" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="start">Local deployment: one docker compose command  |  Azure used only for Azure OpenAI and Azure Blob Storage</text>
+<rect x="25" y="150" width="1200" height="840" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="45" y="175" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#475569" text-anchor="start">Docker Compose network (local machine)  -  docker compose up -d --build</text>
+<rect x="560" y="78" width="380" height="50" rx="10" fill="#eef2ff" stroke="#1f3864" stroke-width="1.6" filter="url(#s)"/>
+<text x="750.0" y="108.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1f3864" text-anchor="middle">Client: Web UI (localhost:8080)  /  Postman</text>
+<line x1="750" y1="128" x2="750" y2="195" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="691.52" y="156" width="256.96000000000004" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="820" y="168" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">HTTPS/JSON + Bearer JWT + X-Correlation-ID</text>
+<rect x="440" y="195" width="620" height="72" rx="10" fill="#e0f2fe" stroke="#1f3864" stroke-width="1.6" filter="url(#s)"/>
+<text x="750.0" y="217" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1f3864" text-anchor="middle">api-gateway  :8080  (only port exposed)</text>
+<text x="750.0" y="235" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">routing  |  JWT validation (via auth-service, cached)  |  rate limiting  |  correlation ID  |  aggregated /health</text>
+<rect x="40" y="340" width="155" height="100" rx="10" fill="#ffffff" stroke="#1f3864" stroke-width="1.6" filter="url(#s)"/>
+<text x="117.5" y="362" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1f3864" text-anchor="middle">auth-service</text>
+<text x="117.5" y="380" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">register / login</text>
+<text x="117.5" y="395" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">JWT issue + validate</text>
+<text x="117.5" y="410" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">roles CUSTOMER / ADMIN</text>
+<line x1="750" y1="267" x2="117.5" y2="340" stroke="#475569" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="208" y="340" width="155" height="100" rx="10" fill="#ffffff" stroke="#1f3864" stroke-width="1.6" filter="url(#s)"/>
+<text x="285.5" y="362" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1f3864" text-anchor="middle">customer-service</text>
+<text x="285.5" y="380" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">profile</text>
+<text x="285.5" y="395" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">KYC status</text>
+<line x1="750" y1="267" x2="285.5" y2="340" stroke="#475569" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="376" y="340" width="155" height="100" rx="10" fill="#ffffff" stroke="#1f3864" stroke-width="1.6" filter="url(#s)"/>
+<text x="453.5" y="362" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1f3864" text-anchor="middle">account-service</text>
+<text x="453.5" y="380" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">open / list accounts</text>
+<text x="453.5" y="395" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">balances (owner)</text>
+<text x="453.5" y="410" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">atomic + idempotent ops</text>
+<line x1="750" y1="267" x2="453.5" y2="340" stroke="#475569" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="544" y="340" width="155" height="100" rx="10" fill="#ffffff" stroke="#1f3864" stroke-width="1.6" filter="url(#s)"/>
+<text x="621.5" y="362" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1f3864" text-anchor="middle">transaction-service</text>
+<text x="621.5" y="380" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">deposit / withdraw</text>
+<text x="621.5" y="395" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">idempotent transfer</text>
+<text x="621.5" y="410" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">statement + outbox</text>
+<line x1="750" y1="267" x2="621.5" y2="340" stroke="#475569" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="712" y="340" width="155" height="100" rx="10" fill="#ffffff" stroke="#1f3864" stroke-width="1.6" filter="url(#s)"/>
+<text x="789.5" y="362" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1f3864" text-anchor="middle">notification-service</text>
+<text x="789.5" y="380" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">consumes events</text>
+<text x="789.5" y="395" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">records notifications</text>
+<line x1="750" y1="267" x2="789.5" y2="340" stroke="#475569" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="880" y="340" width="155" height="100" rx="10" fill="#ffffff" stroke="#1f3864" stroke-width="1.6" filter="url(#s)"/>
+<text x="957.5" y="362" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1f3864" text-anchor="middle">document-service</text>
+<text x="957.5" y="380" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">ADMIN upload / list</text>
+<text x="957.5" y="395" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">fetch / delete docs</text>
+<line x1="750" y1="267" x2="957.5" y2="340" stroke="#475569" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="1048" y="340" width="155" height="100" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6" filter="url(#s)"/>
+<text x="1125.5" y="362" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#0f766e" text-anchor="middle">ai-assistant-service</text>
+<text x="1125.5" y="380" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">/ai/chat  RAG + tools</text>
+<text x="1125.5" y="395" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">guardrails + prompts</text>
+<text x="1125.5" y="410" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">audit log + rate limit</text>
+<line x1="750" y1="267" x2="1125.5" y2="340" stroke="#475569" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="600.94" y="288" width="298.12" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="750" y="300" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">REST over HTTP (timeouts, structured JSON errors)</text>
+<path d="M50,528 v79 a67.5,8 0 0 0 135,0 v-79" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<ellipse cx="117.5" cy="528" rx="67.5" ry="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="117.5" y="550" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">auth-db</text>
+<text x="117.5" y="566" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">PostgreSQL</text>
+<text x="117.5" y="580" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">users</text>
+<line x1="117.5" y1="440" x2="117.5" y2="520" stroke="#475569" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M218,528 v79 a67.5,8 0 0 0 135,0 v-79" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<ellipse cx="285.5" cy="528" rx="67.5" ry="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="285.5" y="550" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">customer-db</text>
+<text x="285.5" y="566" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">PostgreSQL</text>
+<text x="285.5" y="580" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">customers</text>
+<line x1="285.5" y1="440" x2="285.5" y2="520" stroke="#475569" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M386,528 v79 a67.5,8 0 0 0 135,0 v-79" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<ellipse cx="453.5" cy="528" rx="67.5" ry="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="453.5" y="550" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">account-db</text>
+<text x="453.5" y="566" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">PostgreSQL</text>
+<text x="453.5" y="580" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">accounts,</text>
+<text x="453.5" y="594" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">applied_operations</text>
+<line x1="453.5" y1="440" x2="453.5" y2="520" stroke="#475569" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M554,528 v79 a67.5,8 0 0 0 135,0 v-79" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<ellipse cx="621.5" cy="528" rx="67.5" ry="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="621.5" y="550" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">transaction-db</text>
+<text x="621.5" y="566" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">PostgreSQL</text>
+<text x="621.5" y="580" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">operations, ledger,</text>
+<text x="621.5" y="594" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">outbox</text>
+<line x1="621.5" y1="440" x2="621.5" y2="520" stroke="#475569" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M722,528 v79 a67.5,8 0 0 0 135,0 v-79" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<ellipse cx="789.5" cy="528" rx="67.5" ry="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="789.5" y="550" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">notification-db</text>
+<text x="789.5" y="566" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">PostgreSQL</text>
+<text x="789.5" y="580" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">notifications</text>
+<text x="789.5" y="594" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">+ file log</text>
+<line x1="789.5" y1="440" x2="789.5" y2="520" stroke="#475569" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M1058,528 v79 a67.5,8 0 0 0 135,0 v-79" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<ellipse cx="1125.5" cy="528" rx="67.5" ry="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+<text x="1125.5" y="550" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">qdrant + audit</text>
+<text x="1125.5" y="566" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">vector DB (Qdrant)</text>
+<text x="1125.5" y="580" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">audit store</text>
+<text x="1125.5" y="594" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">(SQLite + JSONL)</text>
+<line x1="1125.5" y1="440" x2="1125.5" y2="520" stroke="#475569" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="1050" y="690" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#0369a1" text-anchor="middle" font-style="italic">document-service data store =</text>
+<text x="1050" y="706" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#0369a1" text-anchor="middle">Azure Blob Storage (container bank-policies)</text>
+<path d="M396,340 C396,305 343,305 343,340" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="341.8" y="306" width="60.400000000000006" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="372.0" y="318" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">KYC check</text>
+<path d="M564,340 C564,305 511,305 511,340" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="504.2" y="306" width="71.60000000000001" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="540.0" y="318" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">balance ops</text>
+<path d="M1078,440 C1078,480 689,480 689,440" fill="none" stroke="#0f766e" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1063,440 C1063,495 521,495 521,440" fill="none" stroke="#0f766e" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="827.0" y="495" width="346.00000000000006" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="1000" y="507" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#0f766e" text-anchor="middle" font-style="italic">tool calls with the user&#x27;s own JWT (get_recent_transactions)</text>
+<rect x="534" y="690" width="370" height="64" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6" filter="url(#s)"/>
+<text x="719.0" y="712" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#c2410c" text-anchor="middle">RabbitMQ  (topic exchange bank.events)</text>
+<text x="719.0" y="730" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">durable queue notification-service.events  |  UI :15672</text>
+<path d="M584,615 L584,690" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ao)"/>
+<rect x="486.6" y="648" width="194.8" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="584" y="660" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#c2410c" text-anchor="middle" font-style="italic">transfer.completed (outbox relay)</text>
+<path d="M117.5,615 L117.5,722 L534,722" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ao)"/>
+<rect x="190.2" y="704" width="99.60000000000001" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="240" y="716" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#c2410c" text-anchor="middle" font-style="italic">user.login event</text>
+<path d="M889,690 L889,462 L849,462 L849,444" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ao)"/>
+<rect x="847.6" y="656" width="82.80000000000001" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="889" y="668" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#c2410c" text-anchor="middle" font-style="italic">consume + ack</text>
+<rect x="40" y="790" width="1170" height="185" rx="12" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.2"/>
+<text x="55" y="814" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#0f766e" text-anchor="start">ai-assistant-service request pipeline (POST /ai/chat, /ai/explain-transactions)</text>
+<rect x="52" y="835" width="135" height="62" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" filter="url(#s)"/>
+<text x="119.5" y="857" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">1 Rate limit +</text>
+<text x="119.5" y="875" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">input size check</text>
+<line x1="187" y1="866" x2="197" y2="866" stroke="#0f766e" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="197" y="835" width="135" height="62" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" filter="url(#s)"/>
+<text x="264.5" y="857" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">2 Input guardrails</text>
+<text x="264.5" y="875" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">PII mask | injection | scope</text>
+<line x1="332" y1="866" x2="342" y2="866" stroke="#0f766e" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="342" y="835" width="135" height="62" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" filter="url(#s)"/>
+<text x="409.5" y="857" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">3 Route intent</text>
+<text x="409.5" y="875" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">policy Q&amp;A  or  transactions</text>
+<line x1="477" y1="866" x2="487" y2="866" stroke="#0f766e" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="487" y="835" width="135" height="62" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" filter="url(#s)"/>
+<text x="554.5" y="857" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">4a RAG: embed +</text>
+<text x="554.5" y="875" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">top-k Qdrant + threshold</text>
+<line x1="622" y1="866" x2="632" y2="866" stroke="#0f766e" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="632" y="835" width="135" height="62" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" filter="url(#s)"/>
+<text x="699.5" y="857" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">4b Tools: model calls</text>
+<text x="699.5" y="875" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">get_recent_transactions</text>
+<line x1="767" y1="866" x2="777" y2="866" stroke="#0f766e" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="777" y="835" width="135" height="62" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" filter="url(#s)"/>
+<text x="844.5" y="857" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">5 Prompt vN +</text>
+<text x="844.5" y="875" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">Azure OpenAI chat</text>
+<line x1="912" y1="866" x2="922" y2="866" stroke="#0f766e" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="922" y="835" width="135" height="62" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" filter="url(#s)"/>
+<text x="989.5" y="857" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">6 Output checks</text>
+<text x="989.5" y="875" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">JSON | grounding | PII</text>
+<line x1="1057" y1="866" x2="1067" y2="866" stroke="#0f766e" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="1067" y="835" width="135" height="62" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" filter="url(#s)"/>
+<text x="1134.5" y="857" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">7 Audit + respond</text>
+<text x="1134.5" y="875" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">sources, usage, disclaimer</text>
+<text x="625" y="925" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">No chunk above the similarity threshold  -&gt;  safe &#x27;not found&#x27; answer, chat model NOT called.   Injection / out-of-scope / action requests  -&gt;  blocked or refused before the model.</text>
+<text x="625" y="945" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">Every request: masked question, prompt version, deployment, token counts, sources, guardrail outcome -&gt; audit log (no unmasked PII).</text>
+<rect x="1250" y="300" width="330" height="430" rx="16" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.6"/>
+<text x="1415" y="330" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#0369a1" text-anchor="middle">Microsoft Azure</text>
+<rect x="1275" y="350" width="280" height="120" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="1.6" filter="url(#s)"/>
+<text x="1415.0" y="372" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#0369a1" text-anchor="middle">Azure OpenAI</text>
+<text x="1415.0" y="390" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">chat deployment (e.g. gpt-4o-mini)</text>
+<text x="1415.0" y="405" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">embedding deployment</text>
+<text x="1415.0" y="420" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">(e.g. text-embedding-3-small)</text>
+<text x="1415.0" y="435" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">content filter on</text>
+<rect x="1275" y="520" width="280" height="120" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="1.6" filter="url(#s)"/>
+<text x="1415.0" y="542" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#0369a1" text-anchor="middle">Azure Blob Storage</text>
+<text x="1415.0" y="560" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">container: bank-policies</text>
+<text x="1415.0" y="575" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">PDF / DOCX / TXT policy docs</text>
+<text x="1415.0" y="590" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">(the only RAG document store)</text>
+<text x="1415" y="690" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#0369a1" text-anchor="middle" font-style="italic">keys only in local .env (never in Git)</text>
+<path d="M1203,370 L1275,410" fill="none" stroke="#0369a1" stroke-width="1.6" marker-end="url(#ab)"/>
+<rect x="1182.4" y="373" width="105.2" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="1235" y="385" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#0369a1" text-anchor="middle" font-style="italic">chat + embeddings</text>
+<path d="M1203,420 L1275,560" fill="none" stroke="#0369a1" stroke-width="1.6" marker-end="url(#ab)"/>
+<rect x="1179.6" y="470" width="110.80000000000001" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="1235" y="482" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#0369a1" text-anchor="middle" font-style="italic">ingest: read blobs</text>
+<path d="M957.5,440 L957.5,648 L1240,648 L1275,605" fill="none" stroke="#0369a1" stroke-width="1.6" marker-end="url(#ab)"/>
+<rect x="1031.0" y="640" width="178.00000000000003" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="1120" y="652" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#0369a1" text-anchor="middle" font-style="italic">upload / list / fetch / delete</text>
+<rect x="1250" y="770" width="330" height="125" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="1265" y="792" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1f3864" text-anchor="start">Legend</text>
+<line x1="1265" y1="812" x2="1320" y2="812" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1330" y="816" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#0f172a" text-anchor="start">synchronous REST (timeout, JSON errors)</text>
+<line x1="1265" y1="834" x2="1320" y2="834" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ao)"/>
+<text x="1330" y="838" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#0f172a" text-anchor="start">asynchronous event (RabbitMQ)</text>
+<line x1="1265" y1="856" x2="1320" y2="856" stroke="#0369a1" stroke-width="1.6" marker-end="url(#ab)"/>
+<text x="1330" y="860" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#0f172a" text-anchor="start">call to Azure (OpenAI / Blob)</text>
+<text x="1265" y="882" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">Each service: own container, own data store, /health</text>
+</svg>

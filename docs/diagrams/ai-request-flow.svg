@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1060" viewBox="0 0 1300 1060">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0369a1"/></marker>
+<filter id="s" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-opacity="0.18"/></filter>
+</defs>
+<rect width="1300" height="1060" fill="#ffffff"/>
+<text x="40" y="40" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#1f3864" text-anchor="start">AI Assistant - request flow chart (guardrails, RAG, tool calling, audit)</text>
+<rect x="300" y="60" width="340" height="50" rx="10" fill="#eef2ff" stroke="#1f3864" stroke-width="1.6" filter="url(#s)"/>
+<text x="470.0" y="90.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1f3864" text-anchor="middle">POST /ai/chat  (via api-gateway, JWT)</text>
+<line x1="470" y1="110" x2="470" y2="140" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polygon points="470,142.0 600.0,180 470,218.0 340.0,180" fill="#fffbeb" stroke="#b45309" stroke-width="1.6" filter="url(#s)"/>
+<text x="470" y="178" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">Per-user rate limit OK?</text>
+<text x="470" y="194" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#92400e" text-anchor="middle">AI_RATE_LIMIT_PER_MINUTE</text>
+<line x1="600" y1="180" x2="800" y2="180" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="689.12" y="162" width="21.76" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="700" y="174" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">no</text>
+<rect x="800" y="155" width="230" height="50" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6" filter="url(#s)"/>
+<text x="915.0" y="177" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">HTTP 429 + Retry-After</text>
+<text x="915.0" y="195" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">audited</text>
+<line x1="470" y1="218" x2="470" y2="250" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="474.18" y="226" width="27.64" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="488" y="238" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">yes</text>
+<polygon points="470,252.0 600.0,290 470,328.0 340.0,290" fill="#fffbeb" stroke="#b45309" stroke-width="1.6" filter="url(#s)"/>
+<text x="470" y="288" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">Length &lt;= MAX_INPUT_CHARS?</text>
+<text x="470" y="304" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#92400e" text-anchor="middle">(2,000 characters)</text>
+<line x1="600" y1="290" x2="800" y2="290" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="689.12" y="272" width="21.76" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="700" y="284" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">no</text>
+<rect x="800" y="265" width="230" height="50" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6" filter="url(#s)"/>
+<text x="915.0" y="287" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">HTTP 413 INPUT_TOO_LONG</text>
+<text x="915.0" y="305" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">limit stated, audited</text>
+<line x1="470" y1="328" x2="470" y2="360" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="280" y="360" width="380" height="56" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6" filter="url(#s)"/>
+<text x="470.0" y="382" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#0f766e" text-anchor="middle">Mask PII</text>
+<text x="470.0" y="400" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">card | Aadhaar | phone | email | PAN  -&gt;  [CARD ****1111]</text>
+<line x1="470" y1="416" x2="470" y2="445" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polygon points="470,447.0 600.0,485 470,523.0 340.0,485" fill="#fffbeb" stroke="#b45309" stroke-width="1.6" filter="url(#s)"/>
+<text x="470" y="483" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">Prompt injection?</text>
+<text x="470" y="499" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#92400e" text-anchor="middle">regex rules on normalised text</text>
+<line x1="600" y1="485" x2="800" y2="485" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="686.18" y="467" width="27.64" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="700" y="479" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">yes</text>
+<rect x="800" y="460" width="300" height="50" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6" filter="url(#s)"/>
+<text x="950.0" y="482" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">BLOCKED - safe refusal</text>
+<text x="950.0" y="500" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">warning logged + audit (masked)</text>
+<line x1="470" y1="523" x2="470" y2="555" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="477.12" y="531" width="21.76" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="488" y="543" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">no</text>
+<polygon points="470,557.0 620.0,595 470,633.0 320.0,595" fill="#fffbeb" stroke="#b45309" stroke-width="1.6" filter="url(#s)"/>
+<text x="470" y="593" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">Human / action / other customer</text>
+<text x="470" y="609" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#92400e" text-anchor="middle">/ advice / off-topic?</text>
+<line x1="620" y1="595" x2="800" y2="595" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="686.18" y="577" width="27.64" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="700" y="589" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">yes</text>
+<rect x="800" y="570" width="300" height="50" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6" filter="url(#s)"/>
+<text x="950.0" y="592" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">Escalation message or refusal</text>
+<text x="950.0" y="610" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">reference id, audited</text>
+<line x1="470" y1="633" x2="470" y2="665" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="477.12" y="641" width="21.76" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="488" y="653" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">no</text>
+<polygon points="470,667.0 600.0,705 470,743.0 340.0,705" fill="#fffbeb" stroke="#b45309" stroke-width="1.6" filter="url(#s)"/>
+<text x="470" y="703" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">Intent?</text>
+<text x="470" y="719" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#92400e" text-anchor="middle">policy Q&amp;A vs my transactions</text>
+<path d="M340,705 L200,705 L200,745" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="225.6" y="687" width="68.80000000000001" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="260" y="699" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">policy Q&amp;A</text>
+<rect x="60" y="745" width="280" height="56" rx="10" fill="#ffffff" stroke="#1f3864" stroke-width="1.6" filter="url(#s)"/>
+<text x="200.0" y="767" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#1f3864" text-anchor="middle">Embed question + top-k search</text>
+<text x="200.0" y="785" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">Azure OpenAI embeddings -&gt; Qdrant</text>
+<line x1="200" y1="801" x2="200" y2="825" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polygon points="200,827.0 325.0,862 200,897.0 75.0,862" fill="#fffbeb" stroke="#b45309" stroke-width="1.6" filter="url(#s)"/>
+<text x="200" y="866" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">Any chunk &gt;= threshold?</text>
+<path d="M75,862 L40,862 L40,1000 L120,1000" fill="none" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="41.12" y="923" width="21.76" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="52" y="935" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">no</text>
+<rect x="120" y="978" width="250" height="50" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6" filter="url(#s)"/>
+<text x="245.0" y="1000" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">&#x27;Not found in bank documents&#x27;</text>
+<text x="245.0" y="1018" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">chat model NOT called</text>
+<path d="M325,862 L360,862 L360,770 L380,770" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="338.18" y="838" width="27.64" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="352" y="850" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">yes</text>
+<path d="M600,705 L760,705 L760,745" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="649.72" y="687" width="80.56" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="690" y="699" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-style="italic">transactions</text>
+<rect x="620" y="745" width="300" height="56" rx="10" fill="#ffffff" stroke="#1f3864" stroke-width="1.6" filter="url(#s)"/>
+<text x="770.0" y="767" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#1f3864" text-anchor="middle">Model requests tool call</text>
+<text x="770.0" y="785" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">list_my_accounts / get_recent_transactions</text>
+<line x1="770" y1="801" x2="770" y2="825" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="620" y="825" width="300" height="70" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6" filter="url(#s)"/>
+<text x="770.0" y="847" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#0f766e" text-anchor="middle">Ownership check + call services</text>
+<text x="770.0" y="865" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">account must belong to caller,</text>
+<text x="770.0" y="880" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">request uses the caller&#x27;s own JWT</text>
+<line x1="770" y1="895" x2="770" y2="920" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="620" y="920" width="300" height="50" rx="10" fill="#ffffff" stroke="#1f3864" stroke-width="1.6" filter="url(#s)"/>
+<text x="770.0" y="950.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1f3864" text-anchor="middle">Tool result -&gt; model -&gt; plain-language answer</text>
+<rect x="380" y="745" width="220" height="100" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6" filter="url(#s)"/>
+<text x="490.0" y="767" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#0369a1" text-anchor="middle">Prompt template vN</text>
+<text x="490.0" y="785" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">system + few-shot + context</text>
+<text x="490.0" y="800" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">Azure OpenAI chat</text>
+<text x="490.0" y="815" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">temp / top_p / max_tokens</text>
+<text x="490.0" y="830" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">retry 429 / timeout</text>
+<line x1="490" y1="845" x2="490" y2="880" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="380" y="880" width="220" height="76" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6" filter="url(#s)"/>
+<text x="490.0" y="902" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#0369a1" text-anchor="middle">Validate output</text>
+<text x="490.0" y="920" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">JSON schema (pydantic)</text>
+<text x="490.0" y="935" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">cited source required</text>
+<text x="490.0" y="950" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">content-filter handling</text>
+<rect x="980" y="760" width="290" height="200" rx="10" fill="#f8fafc" stroke="#1f3864" stroke-width="1.6" filter="url(#s)"/>
+<text x="1125.0" y="782" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1f3864" text-anchor="middle">Respond + audit</text>
+<text x="1125.0" y="800" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">answer + sources (doc, page)</text>
+<text x="1125.0" y="815" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">confidence -&gt; low? escalate</text>
+<text x="1125.0" y="830" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">output PII mask</text>
+<text x="1125.0" y="845" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">disclaimer (not financial advice)</text>
+<text x="1125.0" y="860" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">usage tokens + cost</text>
+<text x="1125.0" y="875" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">audit: user, correlation id,</text>
+<text x="1125.0" y="890" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">prompt version, model, tokens,</text>
+<text x="1125.0" y="905" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">sources, guardrail outcome</text>
+<path d="M490,956 L490,1012 L1125,1012 L1125,960" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M920,945 L950,945 L950,860 L980,860" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>

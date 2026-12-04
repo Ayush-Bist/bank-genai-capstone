@@ -1,0 +1,8 @@
+# Keep line endings stable across Windows/Linux and never touch binary documents.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.zip binary

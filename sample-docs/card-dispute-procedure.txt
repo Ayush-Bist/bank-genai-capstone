@@ -1,0 +1,31 @@
+CARD DISPUTE AND CHARGEBACK PROCEDURE
+Aurora Trust Bank - Debit Card Operations
+
+1. WHEN TO RAISE A DISPUTE
+You can dispute a debit card transaction if it was not made by you, if you were charged twice, if the amount is wrong,
+or if goods or services were not received. A dispute must be raised within 75 days from the date of the statement
+on which the transaction first appears. Disputes raised after 75 days cannot be processed through the card network.
+
+2. HOW TO RAISE A DISPUTE
+Disputes can be raised in the mobile app (Cards > Dispute a transaction), at any branch, or by calling the 24x7
+helpline. Keep the transaction date, amount and merchant name ready. Never share your card PIN or OTP with anyone,
+including bank staff.
+
+3. LOST OR STOLEN CARDS
+Block the card immediately in the mobile app or through the helpline. Your liability for unauthorised transactions is
+zero if you report within 3 working days of receiving the transaction alert. If you report within 4 to 7 working days,
+your maximum liability is INR 12,500. Reports made after 7 working days are handled according to the board-approved
+customer protection policy.4. WHAT HAPPENS AFTER YOU RAISE A DISPUTE
+The bank acknowledges every dispute with a reference number by SMS and email. For unauthorised electronic transactions
+reported on time, a provisional (shadow) credit is given to your account within 10 working days. The bank then raises a
+chargeback with the card network and the merchant's bank.
+
+5. RESOLUTION TIMELINES
+Most disputes are resolved within 45 days. The maximum resolution time is 90 days from the date the dispute was raised.
+If the dispute is decided in your favour the provisional credit becomes permanent; otherwise it is reversed with
+notice and the reasons are explained.
+
+6. ESCALATION
+If you are not satisfied with the resolution, you may escalate to the Principal Nodal Officer. If the complaint is not
+resolved within 30 days of escalation, you may approach the RBI Integrated Ombudsman.
+Aurora Trust Bank - fictional document created for the EY AI Training capstone. Version 2026.1

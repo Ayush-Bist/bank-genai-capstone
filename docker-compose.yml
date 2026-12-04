@@ -1,0 +1,268 @@
+# AI-Enabled Bank Application - full local deployment with ONE command:
+#     docker compose up -d --build
+# Every microservice has its own container and its own data store (no shared database).
+# Azure is used ONLY for Azure OpenAI and Azure Blob Storage (configured in .env).
+
+name: bank-genai
+
+x-service-env: &service-env
+  JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (copy .env.example to .env)}
+  INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?Set INTERNAL_SERVICE_TOKEN in .env}
+  RABBITMQ_URL: amqp://${RABBITMQ_USER:-bank}:${RABBITMQ_PASSWORD:-bankpass}@rabbitmq:5672/%2F
+  HTTP_TIMEOUT_SECONDS: ${HTTP_TIMEOUT_SECONDS:-5}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+x-healthcheck: &app-healthcheck
+  test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=4)"]
+  interval: 10s
+  timeout: 5s
+  retries: 12
+  start_period: 20s
+
+x-pg-healthcheck: &pg-healthcheck
+  test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+  interval: 5s
+  timeout: 5s
+  retries: 20
+
+x-restart: &restart
+  restart: unless-stopped
+
+services:
+  # ------------------------------------------------------------------ infrastructure
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    <<: *restart
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-bank}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-bankpass}
+    ports:
+      - "15672:15672"   # management UI (evidence screenshots)
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    <<: *restart
+    ports:
+      - "6333:6333"     # REST API + web dashboard at http://localhost:6333/dashboard
+    volumes:
+      - qdrant-data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  auth-db:
+    image: postgres:16-alpine
+    <<: *restart
+    environment: { POSTGRES_DB: users, POSTGRES_USER: auth, POSTGRES_PASSWORD: "${AUTH_DB_PASSWORD:-auth_pw}" }
+    volumes: [ "auth-db-data:/var/lib/postgresql/data" ]
+    healthcheck: *pg-healthcheck
+
+  customer-db:
+    image: postgres:16-alpine
+    <<: *restart
+    environment: { POSTGRES_DB: customers, POSTGRES_USER: customer, POSTGRES_PASSWORD: "${CUSTOMER_DB_PASSWORD:-customer_pw}" }
+    volumes: [ "customer-db-data:/var/lib/postgresql/data" ]
+    healthcheck: *pg-healthcheck
+
+  account-db:
+    image: postgres:16-alpine
+    <<: *restart
+    environment: { POSTGRES_DB: accounts, POSTGRES_USER: account, POSTGRES_PASSWORD: "${ACCOUNT_DB_PASSWORD:-account_pw}" }
+    volumes: [ "account-db-data:/var/lib/postgresql/data" ]
+    healthcheck: *pg-healthcheck
+
+  transaction-db:
+    image: postgres:16-alpine
+    <<: *restart
+    environment: { POSTGRES_DB: transactions, POSTGRES_USER: txn, POSTGRES_PASSWORD: "${TRANSACTION_DB_PASSWORD:-txn_pw}" }
+    volumes: [ "transaction-db-data:/var/lib/postgresql/data" ]
+    healthcheck: *pg-healthcheck
+
+  notification-db:
+    image: postgres:16-alpine
+    <<: *restart
+    environment: { POSTGRES_DB: notifications, POSTGRES_USER: notify, POSTGRES_PASSWORD: "${NOTIFICATION_DB_PASSWORD:-notify_pw}" }
+    volumes: [ "notification-db-data:/var/lib/postgresql/data" ]
+    healthcheck: *pg-healthcheck
+
+  # ------------------------------------------------------------------ microservices
+  auth-service:
+    build: ./services/auth-service
+    <<: *restart
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgresql+psycopg2://auth:${AUTH_DB_PASSWORD:-auth_pw}@auth-db:5432/users
+      JWT_TTL_MINUTES: ${JWT_TTL_MINUTES:-60}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@aurorabank.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+    depends_on:
+      auth-db: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    healthcheck: *app-healthcheck
+
+  customer-service:
+    build: ./services/customer-service
+    <<: *restart
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgresql+psycopg2://customer:${CUSTOMER_DB_PASSWORD:-customer_pw}@customer-db:5432/customers
+      KYC_AUTO_VERIFY: ${KYC_AUTO_VERIFY:-true}
+    depends_on:
+      customer-db: { condition: service_healthy }
+    healthcheck: *app-healthcheck
+
+  account-service:
+    build: ./services/account-service
+    <<: *restart
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgresql+psycopg2://account:${ACCOUNT_DB_PASSWORD:-account_pw}@account-db:5432/accounts
+      CUSTOMER_SERVICE_URL: http://customer-service:8000
+    depends_on:
+      account-db: { condition: service_healthy }
+      customer-service: { condition: service_healthy }
+    healthcheck: *app-healthcheck
+
+  transaction-service:
+    build: ./services/transaction-service
+    <<: *restart
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgresql+psycopg2://txn:${TRANSACTION_DB_PASSWORD:-txn_pw}@transaction-db:5432/transactions
+      ACCOUNT_SERVICE_URL: http://account-service:8000
+    depends_on:
+      transaction-db: { condition: service_healthy }
+      account-service: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    healthcheck: *app-healthcheck
+
+  notification-service:
+    build: ./services/notification-service
+    <<: *restart
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgresql+psycopg2://notify:${NOTIFICATION_DB_PASSWORD:-notify_pw}@notification-db:5432/notifications
+      NOTIFICATION_FILE_LOG: /data/notifications.log
+    volumes:
+      - notification-data:/data
+    depends_on:
+      notification-db: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    healthcheck: *app-healthcheck
+
+  document-service:
+    build: ./services/document-service
+    <<: *restart
+    environment:
+      <<: *service-env
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-}
+      AZURE_STORAGE_CONTAINER: ${AZURE_STORAGE_CONTAINER:-bank-policies}
+    healthcheck: *app-healthcheck
+
+  ai-assistant-service:
+    build: ./services/ai-assistant-service
+    <<: *restart
+    environment:
+      <<: *service-env
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2024-10-21}
+      AZURE_OPENAI_CHAT_DEPLOYMENT: ${AZURE_OPENAI_CHAT_DEPLOYMENT:-}
+      AZURE_OPENAI_EMBEDDING_DEPLOYMENT: ${AZURE_OPENAI_EMBEDDING_DEPLOYMENT:-}
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-}
+      AZURE_STORAGE_CONTAINER: ${AZURE_STORAGE_CONTAINER:-bank-policies}
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-bank_policies}
+      CHUNK_SIZE_TOKENS: ${CHUNK_SIZE_TOKENS:-600}
+      CHUNK_OVERLAP_TOKENS: ${CHUNK_OVERLAP_TOKENS:-80}
+      TOP_K: ${TOP_K:-4}
+      SIMILARITY_THRESHOLD: ${SIMILARITY_THRESHOLD:-0.40}
+      CONTEXT_TOKEN_BUDGET: ${CONTEXT_TOKEN_BUDGET:-3000}
+      TEMPERATURE: ${TEMPERATURE:-0.2}
+      TOP_P: ${TOP_P:-1.0}
+      MAX_OUTPUT_TOKENS: ${MAX_OUTPUT_TOKENS:-500}
+      TX_TEMPERATURE: ${TX_TEMPERATURE:-0.3}
+      TX_MAX_OUTPUT_TOKENS: ${TX_MAX_OUTPUT_TOKENS:-600}
+      MAX_INPUT_CHARS: ${MAX_INPUT_CHARS:-2000}
+      MODEL_CONTEXT_WINDOW: ${MODEL_CONTEXT_WINDOW:-128000}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-30}
+      LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-3}
+      PROMPTS_DIR: /app/prompts
+      PROMPT_VERSION_RAG: ${PROMPT_VERSION_RAG:-v2}
+      PROMPT_VERSION_TX: ${PROMPT_VERSION_TX:-v1}
+      AI_RATE_LIMIT_PER_MINUTE: ${AI_RATE_LIMIT_PER_MINUTE:-10}
+      LOW_CONFIDENCE_THRESHOLD: ${LOW_CONFIDENCE_THRESHOLD:-0.5}
+      PRICE_INPUT_PER_1M: ${PRICE_INPUT_PER_1M:-0.15}
+      PRICE_OUTPUT_PER_1M: ${PRICE_OUTPUT_PER_1M:-0.60}
+      PRICE_EMBEDDING_PER_1M: ${PRICE_EMBEDDING_PER_1M:-0.02}
+      AUDIT_DB_PATH: /data/audit.db
+      AUDIT_JSONL_PATH: /data/audit.jsonl
+      ACCOUNT_SERVICE_URL: http://account-service:8000
+      TRANSACTION_SERVICE_URL: http://transaction-service:8000
+    volumes:
+      - ./prompts:/app/prompts:ro      # versioned prompt templates
+      - ai-data:/data                  # audit store (SQLite + JSONL)
+    depends_on:
+      qdrant: { condition: service_healthy }
+      account-service: { condition: service_healthy }
+      transaction-service: { condition: service_healthy }
+    healthcheck: *app-healthcheck
+
+  api-gateway:
+    build: ./services/api-gateway
+    <<: *restart
+    environment:
+      <<: *service-env
+      GATEWAY_RATE_LIMIT_PER_MINUTE: ${GATEWAY_RATE_LIMIT_PER_MINUTE:-120}
+    ports:
+      - "${GATEWAY_PORT:-8080}:8000"   # the ONLY application port exposed to the host
+    depends_on:
+      auth-service: { condition: service_healthy }
+      customer-service: { condition: service_healthy }
+      account-service: { condition: service_healthy }
+      transaction-service: { condition: service_healthy }
+      notification-service: { condition: service_healthy }
+      document-service: { condition: service_healthy }
+      ai-assistant-service: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/live', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  # ------------------------------------------------------------------ tools (not started by default)
+  # docker compose --profile tools run --rm tools python scripts/smoke_test.py
+  tools:
+    build: ./tools
+    profiles: ["tools"]
+    environment:
+      GATEWAY_URL: http://api-gateway:8000
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@aurorabank.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes:
+      - ./:/work
+    working_dir: /work
+    depends_on:
+      api-gateway: { condition: service_healthy }
+
+volumes:
+  rabbitmq-data:
+  qdrant-data:
+  auth-db-data:
+  customer-db-data:
+  account-db-data:
+  transaction-db-data:
+  notification-db-data:
+  notification-data:
+  ai-data:
