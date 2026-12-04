@@ -48,6 +48,12 @@ TITLE = {
     "S24": "Azure Blob container bank-policies holding the policy documents",
 }
 CAPTION = {
+    "S49": "Experiments E1-E5 were run against the live stack; the run output is shown. Analysis and decisions are in S50 and Appendix E.",
+    "S50": "Measured tables, conclusions and the justified final configuration from docs/05-experiments.md.",
+    "S53": "The full Postman collection (61 requests, folders 0-7) ran with no request errors; 77 of 82 assertions passed. The 5 failures are the "
+           "Blob calls in folder 6 and the AI ingest-from-Blob call: by the time of this run (4 Dec 2026, about 13:20 UTC) the storage "
+           "account ayushblob no longer existed in Azure (DNS returns NXDOMAIN), so the document-service timed out. The same "
+           "endpoints worked earlier the same day against that account - see S21-S24 and S29-S31.",
     "S03": "Azure OpenAI deployments could not be created because the subscription quota was exhausted. The service runs "
            "Groq openai/gpt-oss-120b for chat and local BAAI/bge-small-en-v1.5 embeddings; keys are never returned.",
     "S24": "document-service lists the blobs straight from the Azure Blob container bank-policies: 6 documents "
@@ -202,6 +208,13 @@ p.add_run("The brief requires Azure OpenAI as the only LLM provider. The Azure O
           "model deployment could be created. Chat therefore runs on Groq's OpenAI-compatible API (openai/gpt-oss-120b) and "
           "embeddings run locally; Azure Blob Storage remains the only document store. The Azure OpenAI client is kept in the "
           "code: LLM_PROVIDER=azure and EMBEDDING_PROVIDER=azure in .env switch back without code changes.")
+p = d.add_paragraph()
+p.add_run("Azure Blob account removed. ").bold = True
+p.add_run("All Blob evidence (S05, S06, S21-S24, S29-S31) was captured while the storage account ayushblob existed. Later on "
+          "4 December 2026 the account stopped resolving (NXDOMAIN - removed from the shared training subscription), so the final "
+          "Postman run shows 5 Blob-related failures (S53), and the clean-clone check (S52) could not be completed: the gateway "
+          "waits for a healthy document-service, which needs the Blob account. With a storage account and its connection string in "
+          ".env, the steps in DEPLOYMENT-MANUAL.md Part 13 (clean-clone test) run unchanged.")
 p = d.add_paragraph()
 r = p.add_run("About the evidence: web pages (web UI, /health, RabbitMQ, Qdrant) and Azure portal pages are screenshots. Terminal "
               "output and API responses are images of the real output captured from the running stack on 4 December 2026. "
