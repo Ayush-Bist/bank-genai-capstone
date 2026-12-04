@@ -1,0 +1,52 @@
+{
+  "collection": "bank_policies",
+  "exists": true,
+  "points": 15,
+  "documents": [
+    {
+      "document": "card-dispute-procedure.txt",
+      "etag": "0x8DF51FF0CE71112",
+      "chunks": 2,
+      "upload_date": "2026-12-04T12:06:38+00:00",
+      "pages": 2
+    },
+    {
+      "document": "fees-and-charges-schedule.pdf",
+      "etag": "0x8DF51FF0D6859FA",
+      "chunks": 3,
+      "upload_date": "2026-12-04T12:06:39+00:00",
+      "pages": 3
+    },
+    {
+      "document": "golden-years-fd-scheme.pdf",
+      "etag": "0x8DF51FF4BEF80CF",
+      "chunks": 2,
+      "upload_date": "2026-12-04T12:08:24+00:00",
+      "pages": 2
+    },
+    {
+      "document": "loan-eligibility-policy.docx",
+      "etag": "0x8DF51FF0E196086",
+      "chunks": 3,
+      "upload_date": "2026-12-04T12:06:40+00:00",
+      "pages": 3
+    },
+    {
+      "document": "privacy-policy.pdf",
+      "etag": "0x8DF51FF0E9E54EF",
+      "chunks": 2,
+      "upload_date": "2026-12-04T12:06:41+00:00",
+      "pages": 2
+    },
+    {
+      "document": "savings-account-terms.pdf",
+      "etag": "0x8DF51FF0F2390E8",
+      "chunks": 3,
+      "upload_date": "2026-12-04T12:06:42+00:00",
+      "pages": 3
+    }
+  ],
+  "collections_available": [
+    "bank_policies"
+  ]
+}

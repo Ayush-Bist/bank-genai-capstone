@@ -1,0 +1,111 @@
+{
+  "pricing_usd_per_1m_tokens": {
+    "input": 0.33,
+    "output": 0.71,
+    "embedding": 0.0
+  },
+  "requests": 67,
+  "requests_that_called_llm": 45,
+  "tokens": {
+    "prompt": 77898,
+    "completion": 4998,
+    "total": 82896,
+    "embedding": 895
+  },
+  "avg_prompt_tokens_per_llm_request": 1731.1,
+  "avg_completion_tokens_per_llm_request": 111.1,
+  "total_estimated_cost_usd": 0.029255,
+  "cost_per_1000_questions_usd_all_requests": 0.4366,
+  "cost_per_1000_questions_usd_llm_answered": 0.6501,
+  "avg_latency_ms": 1151.0,
+  "by_response_type": [
+    {
+      "response_type": "blocked",
+      "n": 4,
+      "avg_tokens": 0.0,
+      "avg_cost": 0.0
+    },
+    {
+      "response_type": "error",
+      "n": 4,
+      "avg_tokens": 0.0,
+      "avg_cost": 0.0
+    },
+    {
+      "response_type": "escalation",
+      "n": 2,
+      "avg_tokens": 0.0,
+      "avg_cost": 0.0
+    },
+    {
+      "response_type": "not_found",
+      "n": 9,
+      "avg_tokens": 734.6666666666666,
+      "avg_cost": 0.0002519822222222222
+    },
+    {
+      "response_type": "rag_answer",
+      "n": 37,
+      "avg_tokens": 1848.918918918919,
+      "avg_cost": 0.0006506081081081081
+    },
+    {
+      "response_type": "refusal",
+      "n": 7,
+      "avg_tokens": 0.0,
+      "avg_cost": 0.0
+    },
+    {
+      "response_type": "transaction_explanation",
+      "n": 4,
+      "avg_tokens": 1968.5,
+      "avg_cost": 0.000728645
+    }
+  ],
+  "guardrail_outcomes": [
+    {
+      "guardrail_outcome": "blocked_injection",
+      "n": 4
+    },
+    {
+      "guardrail_outcome": "escalation",
+      "n": 2
+    },
+    {
+      "guardrail_outcome": "grounded",
+      "n": 37
+    },
+    {
+      "guardrail_outcome": "input_too_long",
+      "n": 1
+    },
+    {
+      "guardrail_outcome": "not_found",
+      "n": 9
+    },
+    {
+      "guardrail_outcome": "passed",
+      "n": 5
+    },
+    {
+      "guardrail_outcome": "rate_limited",
+      "n": 2
+    },
+    {
+      "guardrail_outcome": "refused_action",
+      "n": 2
+    },
+    {
+      "guardrail_outcome": "refused_advice",
+      "n": 1
+    },
+    {
+      "guardrail_outcome": "refused_other_customer",
+      "n": 2
+    },
+    {
+      "guardrail_outcome": "refused_out_of_scope",
+      "n": 2
+    }
+  ]
+}

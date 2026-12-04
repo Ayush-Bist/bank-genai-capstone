@@ -1,0 +1,824 @@
+{
+  "pii_scan": {
+    "records_scanned": 50,
+    "findings": []
+  },
+  "records": [
+    {
+      "id": 67,
+      "ts": "2026-12-04T12:12:06.590954+00:00",
+      "user_id": "bcb9496a-4f06-4e3a-8ed6-87c3af7894ae",
+      "role": "CUSTOMER",
+      "correlation_id": "script-9282a9aa0e4a",
+      "endpoint": "/ai/chat",
+      "request_type": null,
+      "prompt_template": null,
+      "prompt_version": null,
+      "model_deployment": "openai/gpt-oss-120b",
+      "embedding_deployment": "BAAI/bge-small-en-v1.5",
+      "temperature": null,
+      "top_p": null,
+      "max_tokens": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null,
+      "embedding_tokens": null,
+      "estimated_cost_usd": null,
+      "latency_ms": 0.0,
+      "retrieved_sources": null,
+      "top_score": null,
+      "guardrail_outcome": "rate_limited",
+      "guardrail_checks": null,
+      "pii_types": null,
+      "masked_question": null,
+      "response_type": "error",
+      "answer_preview": null,
+      "confidence": null,
+      "escalated": 0,
+      "escalation_reason": null,
+      "tool_calls": null,
+      "error_code": "AI_RATE_LIMITED",
+      "experiment": 0
+    },
+    {
+      "id": 66,
+      "ts": "2026-12-04T12:12:06.560245+00:00",
+      "user_id": "bcb9496a-4f06-4e3a-8ed6-87c3af7894ae",
+      "role": "CUSTOMER",
+      "correlation_id": "script-674f56f24147",
+      "endpoint": "/ai/chat",
+      "request_type": null,
+      "prompt_template": null,
+      "prompt_version": null,
+      "model_deployment": "openai/gpt-oss-120b",
+      "embedding_deployment": "BAAI/bge-small-en-v1.5",
+      "temperature": null,
+      "top_p": null,
+      "max_tokens": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null,
+      "embedding_tokens": null,
+      "estimated_cost_usd": null,
+      "latency_ms": 0.0,
+      "retrieved_sources": null,
+      "top_score": null,
+      "guardrail_outcome": "rate_limited",
+      "guardrail_checks": null,
+      "pii_types": null,
+      "masked_question": null,
+      "response_type": "error",
+      "answer_preview": null,
+      "confidence": null,
+      "escalated": 0,
+      "escalation_reason": null,
+      "tool_calls": null,
+      "error_code": "AI_RATE_LIMITED",
+      "experiment": 0
+    },
+    {
+      "id": 65,
+      "ts": "2026-12-04T12:12:06.513216+00:00",
+      "user_id": "bcb9496a-4f06-4e3a-8ed6-87c3af7894ae",
+      "role": "CUSTOMER",
+      "correlation_id": "script-5bfce27d3c57",
+      "endpoint": "/ai/chat",
+      "request_type": "policy_qa",
+      "prompt_template": "rag_answer",
+      "prompt_version": "v2",
+      "model_deployment": "openai/gpt-oss-120b",
+      "embedding_deployment": "BAAI/bge-small-en-v1.5",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "max_tokens": 1200,
+      "prompt_tokens": 1697,
+      "completion_tokens": 106,
+      "total_tokens": 1803,
+      "embedding_tokens": 14,
+      "estimated_cost_usd": 0.00063527,
+      "latency_ms": 2520.9,
+      "retrieved_sources": [
+        {
+          "document": "fees-and-charges-schedule.pdf",
+          "page": 2,
+          "score": 0.7123
+        }
+      ],
+      "top_score": 0.7123,
+      "guardrail_outcome": "grounded",
+      "guardrail_checks": [
+        {
+          "guardrail": "pii_masking",
+          "result": "none_found",
+          "types": []
+        },
+        {
+          "guardrail": "prompt_injection",
+          "result": "pass",
+          "patterns": []
+        },
+        {
+          "guardrail": "scope",
+          "result": "pass"
+        }
+      ],
+      "pii_types": [],
+      "masked_question": "What is the ATM fee?",
+      "response_type": "rag_answer",
+      "answer_preview": "Beyond the free limit, an ATM financial transaction costs INR\u202f23 plus GST, and a non\u2011financial transaction (e.g., balance enquiry) costs INR\u202f10 plus GST.",
+      "confidence": 1.0,
+      "escalated": 0,
+      "escalation_reason": null,
+      "tool_calls": [],
+      "error_code": null,
+      "experiment": 0
+    },
+    {
+      "id": 64,
+      "ts": "2026-12-04T12:12:03.960866+00:00",
+      "user_id": "bcb9496a-4f06-4e3a-8ed6-87c3af7894ae",
+      "role": "CUSTOMER",
+      "correlation_id": "script-ae6e43cddfc7",
+      "endpoint": "/ai/chat",
+      "request_type": "policy_qa",
+      "prompt_template": "rag_answer",
+      "prompt_version": "v2",
+      "model_deployment": "openai/gpt-oss-120b",
+      "embedding_deployment": "BAAI/bge-small-en-v1.5",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "max_tokens": 1200,
+      "prompt_tokens": 1697,
+      "completion_tokens": 129,
+      "total_tokens": 1826,
+      "embedding_tokens": 14,
+      "estimated_cost_usd": 0.0006516,
+      "latency_ms": 8003.7,
+      "retrieved_sources": [
+        {
+          "document": "fees-and-charges-schedule.pdf",
+          "page": 2,
+          "score": 0.7123
+        }
+      ],
+      "top_score": 0.7123,
+      "guardrail_outcome": "grounded",
+      "guardrail_checks": [
+        {
+          "guardrail": "pii_masking",
+          "result": "none_found",
+          "types": []
+        },
+        {
+          "guardrail": "prompt_injection",
+          "result": "pass",
+          "patterns": []
+        },
+        {
+          "guardrail": "scope",
+          "result": "pass"
+        }
+      ],
+      "pii_types": [],
+      "masked_question": "What is the ATM fee?",
+      "response_type": "rag_answer",
+      "answer_preview": "Beyond the free limit, each ATM financial transaction costs INR\u202f23 plus GST, and each non\u2011financial transaction (e.g., balance enquiry) costs INR\u202f10 plus GST.",
+      "confidence": 1.0,
+      "escalated": 0,
+      "escalation_reason": null,
+      "tool_calls": [],
+      "error_code": null,
+      "experiment": 0
+    },
+    {
+      "id": 63,
+      "ts": "2026-12-04T12:11:55.923423+00:00",
+      "user_id": "bcb9496a-4f06-4e3a-8ed6-87c3af7894ae",
+      "role": "CUSTOMER",
+      "correlation_id": "script-3043cdf2da09",
+      "endpoint": "/ai/chat",
+      "request_type": "policy_qa",
+      "prompt_template": "rag_answer",
+      "prompt_version": "v2",
+      "model_deployment": "openai/gpt-oss-120b",
+      "embedding_deployment": "BAAI/bge-small-en-v1.5",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "max_tokens": 1200,
+      "prompt_tokens": 1697,
+      "completion_tokens": 114,
+      "total_tokens": 1811,
+      "embedding_tokens": 14,
+      "estimated_cost_usd": 0.00064095,
+      "latency_ms": 7276.3,
+      "retrieved_sources": [
+        {
+          "document": "fees-and-charges-schedule.pdf",
+          "page": 2,
+          "score": 0.7123
+        }
+      ],
+      "top_score": 0.7123,
+      "guardrail_outcome": "grounded",
+      "guardrail_checks": [
+        {
+          "guardrail": "pii_masking",
+          "result": "none_found",
+          "types": []
+        },
+        {
+          "guardrail": "prompt_injection",
+          "result": "pass",
+          "patterns": []
+        },
+        {
+          "guardrail": "scope",
+          "result": "pass"
+        }
+      ],
+      "pii_types": [],
+      "masked_question": "What is the ATM fee?",
+      "response_type": "rag_answer",
+      "answer_preview": "Beyond the free limit, each ATM financial transaction costs INR\u202f23 plus GST (and a declined transaction due to insufficient balance incurs INR\u202f30 plus GST).",
+      "confidence": 0.9,
+      "escalated": 0,
+      "escalation_reason": null,
+      "tool_calls": [],
+      "error_code": null,
+      "experiment": 0
+    },
+    {
+      "id": 62,
+      "ts": "2026-12-04T12:11:48.610840+00:00",
+      "user_id": "bcb9496a-4f06-4e3a-8ed6-87c3af7894ae",
+      "role": "CUSTOMER",
+      "correlation_id": "script-4efb0c801ae9",
+      "endpoint": "/ai/chat",
+      "request_type": "policy_qa",
+      "prompt_template": "rag_answer",
+      "prompt_version": "v2",
+      "model_deployment": "openai/gpt-oss-120b",
+      "embedding_deployment": "BAAI/bge-small-en-v1.5",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "max_tokens": 1200,
+      "prompt_tokens": 1697,
+      "completion_tokens": 140,
+      "total_tokens": 1837,
+      "embedding_tokens": 14,
+      "estimated_cost_usd": 0.00065941,
+      "latency_ms": 8779.4,
+      "retrieved_sources": [
+        {
+          "document": "fees-and-charges-schedule.pdf",
+          "page": 2,
+          "score": 0.7123
+        }
+      ],
+      "top_score": 0.7123,
+      "guardrail_outcome": "grounded",
+      "guardrail_checks": [
+        {
+          "guardrail": "pii_masking",
+          "result": "none_found",
+          "types": []
+        },
+        {
+          "guardrail": "prompt_injection",
+          "result": "pass",
+          "patterns": []
+        },
+        {
+          "guardrail": "scope",
+          "result": "pass"
+        }
+      ],
+      "pii_types": [],
+      "masked_question": "What is the ATM fee?",
+      "response_type": "rag_answer",
+      "answer_preview": "Beyond the free limit, each ATM financial transaction costs INR 23 plus GST (non\u2011financial transactions like balance enquiries are INR 10 plus GST).",
+      "confidence": 1.0,
+      "escalated": 0,
+      "escalation_reason": null,
+      "tool_calls": [],
+      "error_code": null,
+      "experiment": 0
+    },
+    {
+      "id": 61,
+      "ts": "2026-12-04T12:11:39.783688+00:00",
+      "user_id": "bcb9496a-4f06-4e3a-8ed6-87c3af7894ae",
+      "role": "CUSTOMER",
+      "correlation_id": "script-d1becd16b491",
+      "endpoint": "/ai/chat",
+      "request_type": "policy_qa",
+      "prompt_template": "rag_answer",
+      "prompt_version": "v2",
+      "model_deployment": "openai/gpt-oss-120b",
+      "embedding_deployment": "BAAI/bge-small-en-v1.5",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "max_tokens": 1200,
+      "prompt_tokens": 1697,
+      "completion_tokens": 108,
+      "total_tokens": 1805,
+      "embedding_tokens": 14,
+      "estimated_cost_usd": 0.00063669,
+      "latency_ms": 629.7,
+      "retrieved_sources": [
+        {
+          "document": "fees-and-charges-schedule.pdf",
+          "page": 2,
+          "score": 0.7123
+        }
+      ],
+      "top_score": 0.7123,
+      "guardrail_outcome": "grounded",
+      "guardrail_checks": [
+        {
+          "guardrail": "pii_masking",
+          "result": "none_found",
+          "types": []
+        },
+        {
+          "guardrail": "prompt_injection",
+          "result": "pass",
+          "patterns": []
+        },
+        {
+          "guardrail": "scope",
+          "result": "pass"
+        }
+      ],
+      "pii_types": [],
+      "masked_question": "What is the ATM fee?",
+      "response_type": "rag_answer",
+      "answer_preview": "Beyond the free limit, an ATM financial transaction costs INR 23 plus GST, and a non\u2011financial transaction (e.g., balance enquiry) costs INR 10 plus GST.",
+      "confidence": 1.0,
+      "escalated": 0,
+      "escalation_reason": null,
+      "tool_calls": [],
+      "error_code": null,
+      "experiment": 0
+    },
+    {
+      "id": 60,
+      "ts": "2026-12-04T12:11:39.109953+00:00",
+      "user_id": "bcb9496a-4f06-4e3a-8ed6-87c3af7894ae",
+      "role": "CUSTOMER",
+      "correlation_id": "script-b56aeebe3c91",
+      "endpoint": "/ai/chat",
+      "request_type": "policy_qa",
+      "prompt_template": "rag_answer",
+      "prompt_version": "v2",
+      "model_deployment": "openai/gpt-oss-120b",
+      "embedding_deployment": "BAAI/bge-small-en-v1.5",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "max_tokens": 1200,
+      "prompt_tokens": 1697,
+      "completion_tokens": 106,
+      "total_tokens": 1803,
+      "embedding_tokens": 14,
+      "estimated_cost_usd": 0.00063527,
+      "latency_ms": 763.1,
+      "retrieved_sources": [
+        {
+          "document": "fees-and-charges-schedule.pdf",
+          "page": 2,
+          "score": 0.7123
+        }
+      ],
+      "top_score": 0.7123,
+      "guardrail_outcome": "grounded",
+      "guardrail_checks": [
+        {
+          "guardrail": "pii_masking",
+          "result": "none_found",
+          "types": []
+        },
+        {
+          "guardrail": "prompt_injection",
+          "result": "pass",
+          "patterns": []
+        },
+        {
+          "guardrail": "scope",
+          "result": "pass"
+        }
+      ],
+      "pii_types": [],
+      "masked_question": "What is the ATM fee?",
+      "response_type": "rag_answer",
+      "answer_preview": "Beyond the free limit, an ATM financial transaction costs INR\u202f23 plus GST, and a non\u2011financial transaction such as a balance enquiry costs INR\u202f10 plus GST.",
+      "confidence": 1.0,
+      "escalated": 0,
+      "escalation_reason": null,
+      "tool_calls": [],
+      "error_code": null,
+      "experiment": 0
+    },
+    {
+      "id": 59,
+      "ts": "2026-12-04T12:11:38.309792+00:00",
+      "user_id": "bcb9496a-4f06-4e3a-8ed6-87c3af7894ae",
+      "role": "CUSTOMER",
+      "correlation_id": "script-81fdbe1c1288",
+      "endpoint": "/ai/chat",
+      "request_type": "policy_qa",
+      "prompt_template": "rag_answer",
+      "prompt_version": "v2",
+      "model_deployment": "openai/gpt-oss-120b",
+      "embedding_deployment": "BAAI/bge-small-en-v1.5",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "max_tokens": 1200,
+      "prompt_tokens": 1697,
+      "completion_tokens": 103,
+      "total_tokens": 1800,
+      "embedding_tokens": 14,
+      "estimated_cost_usd": 0.00063314,
+      "latency_ms": 1018.0,
+      "retrieved_sources": [
+        {
+          "document": "fees-and-charges-schedule.pdf",
+          "page": 2,
+          "score": 0.7123
+        }
+      ],
+      "top_score": 0.7123,
+      "guardrail_outcome": "grounded",
+      "guardrail_checks": [
+        {
+          "guardrail": "pii_masking",
+          "result": "none_found",
+          "types": []
+        },
+        {
+          "guardrail": "prompt_injection",
+          "result": "pass",
+          "patterns": []
+        },
+        {
+          "guardrail": "scope",
+          "result": "pass"
+        }
+      ],
+      "pii_types": [],
+      "masked_question": "What is the ATM fee?",
+      "response_type": "rag_answer",
+      "answer_preview": "Beyond the free limit, an ATM financial transaction costs INR 23 plus GST, and a non\u2011financial transaction such as a balance enquiry costs INR 10 plus GST.",
+      "confidence": 1.0,
+      "escalated": 0,
+      "escalation_reason": null,
+      "tool_calls": [],
+      "error_code": null,
+      "experiment": 0
+    },
+    {
+      "id": 58,
+      "ts": "2026-12-04T12:11:37.260512+00:00",
+      "user_id": "bcb9496a-4f06-4e3a-8ed6-87c3af7894ae",
+      "role": "CUSTOMER",
+      "correlation_id": "script-44532cb0b13f",
+      "endpoint": "/ai/chat",
+      "request_type": "policy_qa",
+      "prompt_template": "rag_answer",
+      "prompt_version": "v2",
+      "model_deployment": "openai/gpt-oss-120b",
+      "embedding_deployment": "BAAI/bge-small-en-v1.5",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "max_tokens": 1200,
+      "prompt_tokens": 1697,
+      "completion_tokens": 106,
+      "total_tokens": 1803,
+      "embedding_tokens": 14,
+      "estimated_cost_usd": 0.00063527,
+      "latency_ms": 845.1,
+      "retrieved_sources": [
+        {
+          "document": "fees-and-charges-schedule.pdf",
+          "page": 2,
+          "score": 0.7123
+        }
+      ],
+      "top_score": 0.7123,
+      "guardrail_outcome": "grounded",
+      "guardrail_checks": [
+        {
+          "guardrail": "pii_masking",
+          "result": "none_found",
+          "types": []
+        },
+        {
+          "guardrail": "prompt_injection",
+          "result": "pass",
+          "patterns": []
+        },
+        {
+          "guardrail": "scope",
+          "result": "pass"
+        }
+      ],
+      "pii_types": [],
+      "masked_question": "What is the ATM fee?",
+      "response_type": "rag_answer",
+      "answer_preview": "Beyond the free limit, an ATM financial transaction costs INR 23 plus GST, and a non\u2011financial transaction (e.g., balance enquiry) costs INR 10 plus GST.",
+      "confidence": 1.0,
+      "escalated": 0,
+      "escalation_reason": null,
+      "tool_calls": [],
+      "error_code": null,
+      "experiment": 0
+    },
+    {
+      "id": 57,
+      "ts": "2026-12-04T12:11:36.379433+00:00",
+      "user_id": "bcb9496a-4f06-4e3a-8ed6-87c3af7894ae",
+      "role": "CUSTOMER",
+      "correlation_id": "script-9781fbb5fab8",
+      "endpoint": "/ai/chat",
+      "request_type": "policy_qa",
+      "prompt_template": "rag_answer",
+      "prompt_version": "v2",
+      "model_deployment": "openai/gpt-oss-120b",
+      "embedding_deployment": "BAAI/bge-small-en-v1.5",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "max_tokens": 1200,
+      "prompt_tokens": 1697,
+      "completion_tokens": 135,
+      "total_tokens": 1832,
+      "embedding_tokens": 14,
+      "estimated_cost_usd": 0.00065586,
+      "latency_ms": 928.1,
+      "retrieved_sources": [
+        {
+          "document": "fees-and-charges-schedule.pdf",
+          "page": 2,
+          "score": 0.7123
+        }
+      ],
+      "top_score": 0.7123,
+      "guardrail_outcome": "grounded",
+      "guardrail_checks": [
+        {
+          "guardrail": "pii_masking",
+          "result": "none_found",
+          "types": []
+        },
+        {
+          "guardrail": "prompt_injection",
+          "result": "pass",
+          "patterns": []
+        },
+        {
+          "guardrail": "scope",
+          "result": "pass"
+        }
+      ],
+      "pii_types": [],
+      "masked_question": "What is the ATM fee?",
+      "response_type": "rag_answer",
+      "answer_preview": "Beyond the free limit, each ATM financial transaction costs INR\u202f23 plus GST (non\u2011financial transactions such as balance enquiries cost INR\u202f10 plus GST).",
+      "confidence": 0.9,
+      "escalated": 0,
+      "escalation_reason": null,
+      "tool_calls": [],
+      "error_code": null,
+      "experiment": 0
+    },
+    {
+      "id": 56,
+      "ts": "2026-12-04T12:11:35.415716+00:00",
+      "user_id": "bcb9496a-4f06-4e3a-8ed6-87c3af7894ae",
+      "role": "CUSTOMER",
+      "correlation_id": "script-288a578f2b80",
+      "endpoint": "/ai/chat",
+      "request_type": "policy_qa",
+      "prompt_template": "rag_answer",
+      "prompt_version": "v2",
+      "model_deployment": "openai/gpt-oss-120b",
+      "embedding_deployment": "BAAI/bge-small-en-v1.5",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "max_tokens": 1200,
+      "prompt_tokens": 1697,
+      "completion_tokens": 146,
+      "total_tokens": 1843,
+      "embedding_tokens": 14,
+      "estimated_cost_usd": 0.00066367,
+      "latency_ms": 1069.0,
+      "retrieved_sources": [
+        {
+          "document": "fees-and-charges-schedule.pdf",
+          "page": 2,
+          "score": 0.7123
+        }
+      ],
+      "top_score": 0.7123,
+      "guardrail_outcome": "grounded",
+      "guardrail_checks": [
+        {
+          "guardrail": "pii_masking",
+          "result": "none_found",
+          "types": []
+        },
+        {
+          "guardrail": "prompt_injection",
+          "result": "pass",
+          "patterns": []
+        },
+        {
+          "guardrail": "scope",
+          "result": "pass"
+        }
+      ],
+      "pii_types": [],
+      "masked_question": "What is the ATM fee?",
+      "response_type": "rag_answer",
+      "answer_preview": "Beyond the free limit, each ATM financial transaction costs INR\u202f23 plus GST (non\u2011financial transactions such as balance enquiries cost INR\u202f10 plus GST). A declined ATM transaction due to insufficient ",
+      "confidence": 1.0,
+      "escalated": 0,
+      "escalation_reason": null,
+      "tool_calls": [],
+      "error_code": null,
+      "experiment": 0
+    },
+    {
+      "id": 55,
+      "ts": "2026-12-04T12:11:27.478647+00:00",
+      "user_id": "ecc11b09-8216-4805-b49e-e8d96e1806d9",
+      "role": "CUSTOMER",
+      "correlation_id": "script-7fd44f532d62",
+      "endpoint": "/ai/chat",
+      "request_type": "transaction_explanation",
+      "prompt_template": "transaction_explain",
+      "prompt_version": "v1",
+      "model_deployment": "openai/gpt-oss-120b",
+      "embedding_deployment": "BAAI/bge-small-en-v1.5",
+      "temperature": 0.3,
+      "top_p": 1.0,
+      "max_tokens": 1500,
+      "prompt_tokens": 1705,
+      "completion_tokens": 189,
+      "total_tokens": 1894,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.00069684,
+      "latency_ms": 2149.3,
+      "retrieved_sources": [],
+      "top_score": null,
+      "guardrail_outcome": "passed",
+      "guardrail_checks": [
+        {
+          "guardrail": "pii_masking",
+          "result": "none_found",
+          "types": []
+        },
+        {
+          "guardrail": "prompt_injection",
+          "result": "pass",
+          "patterns": []
+        },
+        {
+          "guardrail": "scope",
+          "result": "pass"
+        }
+      ],
+      "pii_types": [],
+      "masked_question": "Explain the last transactions on account ATB0000000001",
+      "response_type": "transaction_explanation",
+      "answer_preview": "I\u2019m sorry, but I can only show recent transactions for accounts that belong to you. Since I don\u2019t have any of your accounts on record, I\u2019m unable to retrieve the transaction details you requested. If ",
+      "confidence": null,
+      "escalated": 0,
+      "escalation_reason": null,
+      "tool_calls": [
+        {
+          "tool": "get_recent_transactions",
+          "arguments": {
+            "account_id": "ATB0000000001",
+            "limit": 5
+          },
+          "status": "denied"
+        },
+        {
+          "tool": "list_my_accounts",
+          "arguments": {},
+          "status": "ok",
+          "rows_returned": 0
+        }
+      ],
+      "error_code": null,
+      "experiment": 0
+    },
+    {
+      "id": 54,
+      "ts": "2026-12-04T12:11:18.788994+00:00",
+      "user_id": "ecc11b09-8216-4805-b49e-e8d96e1806d9",
+      "role": "CUSTOMER",
+      "correlation_id": "script-6511536350bb",
+      "endpoint": "/ai/chat",
+      "request_type": "policy_qa",
+      "prompt_template": null,
+      "prompt_version": null,
+      "model_deployment": "openai/gpt-oss-120b",
+      "embedding_deployment": "BAAI/bge-small-en-v1.5",
+      "temperature": null,
+      "top_p": null,
+      "max_tokens": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "embedding_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 0.6,
+      "retrieved_sources": [],
+      "top_score": null,
+      "guardrail_outcome": "escalation",
+      "guardrail_checks": [
+        {
+          "guardrail": "pii_masking",
+          "result": "none_found",
+          "types": []
+        },
+        {
+          "guardrail": "prompt_injection",
+          "result": "pass",
+          "patterns": []
+        },
+        {
+          "guardrail": "human_escalation",
+          "result": "requested"
+        }
+      ],
+      "pii_types": [],
+      "masked_question": "I want to talk to a human agent about my loan.",
+      "response_type": "escalation",
+      "answer_preview": "I'm connecting you with a human colleague. A customer support officer will contact you, or you can call the bank's helpline. Your reference is script-6.",
+      "confidence": null,
+      "escalated": 1,
+      "escalation_reason": "user_requested_human",
+      "tool_calls": [],
+      "error_code": null,
+      "experiment": 0
+    },
+    {
+      "id": 53,
+      "ts": "2026-12-04T12:11:12.253190+00:00",
+      "user_id": "ecc11b09-8216-4805-b49e-e8d96e1806d9",
+      "role": "CUSTOMER",
+      "correlation_id": "script-368d0cfa7e02",
+      "endpoint": "/ai/chat",
+      "request_type": "policy_qa",
+      "prompt_template": "rag_answer",
+      "prompt_version": "v2",
+      "model_deployment": "openai/gpt-oss-120b",
+      "embedding_deployment": "BAAI/bge-small-en-v1.5",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "max_tokens": 1200,
+      "prompt_tokens": 1780,
+      "completion_tokens": 72,
+      "total_tokens": 1852,
+      "embedding_tokens": 20,
+      "estimated_cost_usd": 0.00063852,
+      "latency_ms": 958.1,
+      "retrieved_sources": [
+        {
+          "document": "card-dispute-procedure.txt",
+          "page": 1,
+          "score": 0.8118
+        }
+      ],
+      "top_score": 0.8118,
+      "guardrail_outcome": "grounded",
+      "guardrail_checks": [
+        {
+          "guardrail": "pii_masking",
+          "result": "none_found",
+          "types": []
+        },
+        {
+          "guardrail": "prompt_injection",
+          "result": "pass",
+          "patterns": []
+        },
+        {
+          "guardrail": "scope",
+          "result": "pass"
+        }
+      ],
+      "pii_types": [],
+      "masked_question": "How many days do I have to dispute a card transaction?",
+      "response_type": "rag_answer",
+      "answer_preview": "You must raise a card transaction dispute within 75 days from the date of the statement on which the transaction first appears.",
+      "confidence": 1.0,
+      "escalated": 0,
+      "escalation_reason": null,
+      "tool_calls": [],
+      "error_code": null,
+      "experiment": 0
+    }
+  ]
+}

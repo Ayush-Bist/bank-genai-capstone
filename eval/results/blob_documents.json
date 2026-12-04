@@ -1,0 +1,84 @@
+{
+  "container": "bank-policies",
+  "count": 6,
+  "items": [
+    {
+      "name": "card-dispute-procedure.txt",
+      "blob_path": "bank-policies/card-dispute-procedure.txt",
+      "size_bytes": 2120,
+      "content_type": "text/plain",
+      "etag": "0x8DF51FF0CE71112",
+      "last_modified": "2026-12-04T12:06:38+00:00",
+      "metadata": {
+        "original_name": "card-dispute-procedure.txt",
+        "uploaded_at": "2026-12-04T12:06:38.364845+00:00",
+        "uploaded_by": "0cd4c504-2b19-4cee-80e8-16a8ff50350b"
+      }
+    },
+    {
+      "name": "fees-and-charges-schedule.pdf",
+      "blob_path": "bank-policies/fees-and-charges-schedule.pdf",
+      "size_bytes": 4986,
+      "content_type": "application/pdf",
+      "etag": "0x8DF51FF0D6859FA",
+      "last_modified": "2026-12-04T12:06:39+00:00",
+      "metadata": {
+        "original_name": "fees-and-charges-schedule.pdf",
+        "uploaded_at": "2026-12-04T12:06:39.209896+00:00",
+        "uploaded_by": "0cd4c504-2b19-4cee-80e8-16a8ff50350b"
+      }
+    },
+    {
+      "name": "golden-years-fd-scheme.pdf",
+      "blob_path": "bank-policies/golden-years-fd-scheme.pdf",
+      "size_bytes": 3703,
+      "content_type": "application/pdf",
+      "etag": "0x8DF51FF4BEF80CF",
+      "last_modified": "2026-12-04T12:08:24+00:00",
+      "metadata": {
+        "original_name": "golden-years-fd-scheme.pdf",
+        "uploaded_at": "2026-12-04T12:08:24.088694+00:00",
+        "uploaded_by": "0cd4c504-2b19-4cee-80e8-16a8ff50350b"
+      }
+    },
+    {
+      "name": "loan-eligibility-policy.docx",
+      "blob_path": "bank-policies/loan-eligibility-policy.docx",
+      "size_bytes": 36455,
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "etag": "0x8DF51FF0E196086",
+      "last_modified": "2026-12-04T12:06:40+00:00",
+      "metadata": {
+        "original_name": "loan-eligibility-policy.docx",
+        "uploaded_at": "2026-12-04T12:06:40.110327+00:00",
+        "uploaded_by": "0cd4c504-2b19-4cee-80e8-16a8ff50350b"
+      }
+    },
+    {
+      "name": "privacy-policy.pdf",
+      "blob_path": "bank-policies/privacy-policy.pdf",
+      "size_bytes": 3832,
+      "content_type": "application/pdf",
+      "etag": "0x8DF51FF0E9E54EF",
+      "last_modified": "2026-12-04T12:06:41+00:00",
+      "metadata": {
+        "original_name": "privacy-policy.pdf",
+        "uploaded_at": "2026-12-04T12:06:41.244554+00:00",
+        "uploaded_by": "0cd4c504-2b19-4cee-80e8-16a8ff50350b"
+      }
+    },
+    {
+      "name": "savings-account-terms.pdf",
+      "blob_path": "bank-policies/savings-account-terms.pdf",
+      "size_bytes": 5273,
+      "content_type": "application/pdf",
+      "etag": "0x8DF51FF0F2390E8",
+      "last_modified": "2026-12-04T12:06:42+00:00",
+      "metadata": {
+        "original_name": "savings-account-terms.pdf",
+        "uploaded_at": "2026-12-04T12:06:42.117874+00:00",
+        "uploaded_by": "0cd4c504-2b19-4cee-80e8-16a8ff50350b"
+      }
+    }
+  ]
+}
