@@ -195,8 +195,18 @@ class Assistant:
         messages: list[dict[str, Any]] = tmpl.render(question=question, account_hint=account_id or "not specified", limit=limit)
         answer = None
         for step in range(5):
-            res = self.llm.chat(messages, tools=TOOLS, tool_choice="required" if step == 0 else "auto", purpose="transaction_explain",
-                                prompt_version=f"transaction_explain/{version}", **params)
+            choice = "required" if step == 0 else "auto"
+            try:
+                res = self.llm.chat(messages, tools=TOOLS, tool_choice=choice, purpose="transaction_explain",
+                                    prompt_version=f"transaction_explain/{version}", **params)
+            except LLMError as exc:
+                # Some providers (e.g. Groq) return 400 "tool_use_failed" when tool use is required but the model
+                # decides no tool fits the question: retry once with tool use optional instead of failing.
+                if choice != "required" or "tool_use_failed" not in exc.message:
+                    raise
+                log_event("tool_choice_relaxed", logging.WARNING, purpose="transaction_explain")
+                res = self.llm.chat(messages, tools=TOOLS, tool_choice="auto", purpose="transaction_explain",
+                                    prompt_version=f"transaction_explain/{version}", **params)
             usage.add_chat(res.usage)
             msg = res.message
             if msg.tool_calls:

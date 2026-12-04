@@ -10,6 +10,12 @@ def _env(name: str, default: str = "") -> str:
 
 @dataclass(frozen=True)
 class Settings:
+    # Provider selection: LLM_PROVIDER=azure|groq, EMBEDDING_PROVIDER=azure|local
+    llm_provider: str
+    embedding_provider: str
+    groq_api_key: str
+    groq_base_url: str
+    reasoning_effort: str
     # Azure OpenAI
     azure_endpoint: str
     azure_api_key: str
@@ -60,12 +66,31 @@ class Settings:
     transaction_service_url: str
 
     @property
+    def provider_label(self) -> str:
+        return "Groq" if self.llm_provider == "groq" else "Azure OpenAI"
+
+    @property
+    def chat_configured(self) -> bool:
+        if self.llm_provider == "groq":
+            return bool(self.groq_api_key and self.chat_deployment)
+        return bool(self.azure_endpoint and self.azure_api_key and self.chat_deployment)
+
+    @property
+    def embedding_configured(self) -> bool:
+        if self.embedding_provider == "local":
+            return bool(self.embedding_deployment)
+        return bool(self.azure_endpoint and self.azure_api_key and self.embedding_deployment)
+
+    @property
     def azure_configured(self) -> bool:
-        return bool(self.azure_endpoint and self.azure_api_key and self.chat_deployment and self.embedding_deployment)
+        """True when the AI pipeline (chat + embeddings) is fully configured, whichever provider is used."""
+        return self.chat_configured and self.embedding_configured
 
     def public_view(self) -> dict:
         """Settings that are safe to show (no keys, no connection strings)."""
         return {
+            "llm_provider": self.llm_provider, "embedding_provider": self.embedding_provider,
+            "reasoning_effort": self.reasoning_effort or None,
             "chat_deployment": self.chat_deployment, "embedding_deployment": self.embedding_deployment,
             "api_version": self.azure_api_version, "collection": self.collection,
             "chunk_size_tokens": self.chunk_size_tokens, "chunk_overlap_tokens": self.chunk_overlap_tokens,
@@ -79,12 +104,21 @@ class Settings:
 
 
 def load_settings() -> Settings:
+    provider = _env("LLM_PROVIDER", "azure").lower()
+    emb_provider = _env("EMBEDDING_PROVIDER", "azure").lower()
     return Settings(
+        llm_provider=provider,
+        embedding_provider=emb_provider,
+        groq_api_key=_env("GROQ_API_KEY"),
+        groq_base_url=_env("GROQ_BASE_URL", "https://api.groq.com/openai/v1"),
+        reasoning_effort=_env("REASONING_EFFORT", "low" if provider == "groq" else ""),
         azure_endpoint=_env("AZURE_OPENAI_ENDPOINT"),
         azure_api_key=_env("AZURE_OPENAI_API_KEY"),
         azure_api_version=_env("AZURE_OPENAI_API_VERSION", "2024-10-21"),
-        chat_deployment=_env("AZURE_OPENAI_CHAT_DEPLOYMENT"),
-        embedding_deployment=_env("AZURE_OPENAI_EMBEDDING_DEPLOYMENT"),
+        chat_deployment=_env("GROQ_CHAT_MODEL", "openai/gpt-oss-120b") if provider == "groq"
+        else _env("AZURE_OPENAI_CHAT_DEPLOYMENT"),
+        embedding_deployment=_env("LOCAL_EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5") if emb_provider == "local"
+        else _env("AZURE_OPENAI_EMBEDDING_DEPLOYMENT"),
         storage_connection_string=_env("AZURE_STORAGE_CONNECTION_STRING"),
         storage_container=_env("AZURE_STORAGE_CONTAINER", "bank-policies"),
         qdrant_url=_env("QDRANT_URL", "http://qdrant:6333"),

@@ -121,8 +121,10 @@ _BANKING_RX = re.compile(
 _ESCALATION_RX = re.compile(
     r"\b(talk|speak|connect|chat)\b.{0,20}\b(human|person|agent|representative|someone|staff|officer|manager)\b|"
     r"\b(human|live) (agent|support|help)\b|\bcustomer (care|service|support)\b|\b(raise|file) a complaint\b|\bescalate\b", re.I)
+# "my transaction records / limits / charges" are policy questions, not a request to read the customer's own data
+_POLICY_NOUN = r"(?!\s+(?:records?|histor(?:y|ies)|limits?|charges?|fees?|polic(?:y|ies)|rules?|data|retention)\b)"
 _TX_INTENT_RX = re.compile(
-    r"\b(my|our)\b.{0,30}\b(transactions?|spending|spends|transfers|deposits|withdrawals|account activity)\b|"
+    r"\b(my|our)\b.{0,30}\b(transactions?|spending|spends|transfers|deposits|withdrawals|account activity)\b" + _POLICY_NOUN + "|"
     r"\bexplain\b.{0,30}\b(transactions?|statement)\b|\b(last|recent|latest)\b.{0,15}\b(transactions?|payments?|transfers?)\b", re.I)
 
 

@@ -1,4 +1,8 @@
-"""Azure OpenAI wrapper (chat completions + embeddings).
+"""LLM wrapper (chat completions + embeddings).
+
+Chat: Azure OpenAI (LLM_PROVIDER=azure) or Groq's OpenAI-compatible API (LLM_PROVIDER=groq, e.g. openai/gpt-oss-120b).
+Embeddings: Azure OpenAI (EMBEDDING_PROVIDER=azure) or a local ONNX model via fastembed (EMBEDDING_PROVIDER=local),
+because Groq offers no embeddings API.
 
 LLM fundamentals implemented here:
   * every call logs prompt / completion / total tokens read from the API `usage` field
@@ -51,7 +55,7 @@ class LLMError(Exception):
 
 class ContentFilteredError(LLMError):
     def __init__(self, where: str, detail: str = ""):
-        super().__init__(400, "CONTENT_FILTERED", f"Azure OpenAI content filter blocked the {where}")
+        super().__init__(400, "CONTENT_FILTERED", f"The model provider's content filter blocked the {where}")
         self.where = where
         self.detail = detail
 
@@ -103,26 +107,36 @@ class LLMClient:
     def __init__(self, settings: Settings, client: Optional[Any] = None, sleep=time.sleep):
         self.s = settings
         self._sleep = sleep
+        self.p = settings.provider_label
+        self._local_embedder = None
+        azure = None
+        if settings.azure_endpoint and settings.azure_api_key:
+            azure = openai.AzureOpenAI(azure_endpoint=settings.azure_endpoint, api_key=settings.azure_api_key,
+                                       api_version=settings.azure_api_version,
+                                       timeout=settings.llm_timeout_seconds, max_retries=0)  # we retry ourselves
         if client is not None:
             self.client = client
-        elif settings.azure_configured:
-            self.client = openai.AzureOpenAI(azure_endpoint=settings.azure_endpoint, api_key=settings.azure_api_key,
-                                             api_version=settings.azure_api_version,
-                                             timeout=settings.llm_timeout_seconds, max_retries=0)  # we retry ourselves
+        elif settings.llm_provider == "groq" and settings.chat_configured:
+            self.client = openai.OpenAI(base_url=settings.groq_base_url, api_key=settings.groq_api_key,
+                                        timeout=settings.llm_timeout_seconds, max_retries=0)
+        elif settings.chat_configured:
+            self.client = azure
         else:
             self.client = None
+        # embeddings use Azure only when EMBEDDING_PROVIDER=azure; tests inject a fake client for both
+        self.embed_client = client if client is not None else (azure if settings.embedding_provider == "azure" else None)
 
     # ------------------------------------------------------------------ retry core
-    def _with_retry(self, fn, purpose: str):
-        if self.client is None:
-            raise LLMError(503, "AI_NOT_CONFIGURED", "Azure OpenAI is not configured (see .env)")
+    def _with_retry(self, fn, purpose: str, client_required: bool = True):
+        if client_required and self.client is None:
+            raise LLMError(503, "AI_NOT_CONFIGURED", f"{self.p} is not configured (see .env)")
         attempts = self.s.llm_max_retries + 1
         for attempt in range(1, attempts + 1):
             try:
                 return fn(), attempt
             except openai.RateLimitError as exc:
                 if attempt == attempts:
-                    raise LLMError(429, "AI_RATE_LIMITED", "Azure OpenAI rate limit reached; please retry shortly")
+                    raise LLMError(429, "AI_RATE_LIMITED", f"{self.p} rate limit reached; please retry shortly")
                 retry_after = None
                 try:
                     retry_after = float(exc.response.headers.get("retry-after"))
@@ -131,20 +145,20 @@ class LLMClient:
                 self._backoff(attempt, purpose, "429_rate_limit", retry_after)
             except (openai.APITimeoutError, openai.APIConnectionError) as exc:
                 if attempt == attempts:
-                    raise LLMError(504, "AI_TIMEOUT", "Azure OpenAI did not respond in time")
+                    raise LLMError(504, "AI_TIMEOUT", f"{self.p} did not respond in time")
                 self._backoff(attempt, purpose, type(exc).__name__)
             except openai.BadRequestError as exc:
                 if _is_content_filter(exc):
                     log_event("content_filter_triggered", logging.WARNING, purpose=purpose, where="prompt")
                     raise ContentFilteredError("prompt", str(exc)[:200])
-                raise LLMError(502, "AI_BAD_REQUEST", f"Azure OpenAI rejected the request: {str(exc)[:200]}")
+                raise LLMError(502, "AI_BAD_REQUEST", f"{self.p} rejected the request: {str(exc)[:200]}")
             except openai.AuthenticationError:
-                raise LLMError(502, "AI_AUTH_FAILED", "Azure OpenAI authentication failed - check the API key")
+                raise LLMError(502, "AI_AUTH_FAILED", f"{self.p} authentication failed - check the API key")
             except openai.NotFoundError:
-                raise LLMError(502, "AI_DEPLOYMENT_NOT_FOUND", "Azure OpenAI deployment not found - check deployment names / API version")
+                raise LLMError(502, "AI_DEPLOYMENT_NOT_FOUND", f"{self.p} model/deployment not found - check the model or deployment name")
             except openai.InternalServerError:
                 if attempt == attempts:
-                    raise LLMError(502, "AI_UPSTREAM_ERROR", "Azure OpenAI returned a server error")
+                    raise LLMError(502, "AI_UPSTREAM_ERROR", f"{self.p} returned a server error")
                 self._backoff(attempt, purpose, "5xx")
 
     def _backoff(self, attempt: int, purpose: str, reason: str, retry_after: Optional[float] = None) -> None:
@@ -167,6 +181,10 @@ class LLMClient:
             kwargs.update(tools=tools, tool_choice=tool_choice or "auto")
         if response_format:
             kwargs["response_format"] = response_format
+        if self.s.llm_provider == "groq" and self.s.reasoning_effort:
+            # gpt-oss is a reasoning model: keep reasoning short and out of the reply (reasoning tokens are still
+            # counted in usage.completion_tokens, so max_tokens must leave room for them)
+            kwargs["extra_body"] = {"reasoning_effort": self.s.reasoning_effort, "include_reasoning": False}
         start = time.perf_counter()
         resp, attempts = self._with_retry(lambda: self.client.chat.completions.create(**kwargs), purpose)
         latency = round((time.perf_counter() - start) * 1000, 1)
@@ -184,14 +202,33 @@ class LLMClient:
                           latency_ms=latency, attempts=attempts, raw=resp)
 
     # ------------------------------------------------------------------ embeddings
+    def _local_embed(self, texts: list[str], purpose: str) -> tuple[list[list[float]], int]:
+        if self._local_embedder is None:
+            from fastembed import TextEmbedding  # imported lazily: only needed for EMBEDDING_PROVIDER=local
+            self._local_embedder = TextEmbedding(self.s.embedding_deployment)
+        start = time.perf_counter()
+        if purpose == "query" and self.s.embedding_deployment.startswith("BAAI/bge"):
+            # BGE models are trained with this instruction prefix on search queries (not on passages)
+            texts = ["Represent this sentence for searching relevant passages: " + t for t in texts]
+        vectors = [v.tolist() for v in self._local_embedder.embed(texts)]
+        tokens = sum(count_tokens(t) for t in texts)  # approximate; local embeddings cost nothing
+        log_event("embedding_call", purpose=purpose, deployment=self.s.embedding_deployment, provider="local",
+                  inputs=len(texts), tokens=tokens, latency_ms=round((time.perf_counter() - start) * 1000, 1), attempts=1)
+        return vectors, tokens
+
     def embed(self, texts: list[str], purpose: str = "embedding") -> tuple[list[list[float]], int]:
+        if self.s.embedding_provider == "local":
+            return self._local_embed(texts, purpose)
+        if self.embed_client is None:
+            raise LLMError(503, "AI_NOT_CONFIGURED", "Azure OpenAI embeddings are not configured (see .env)")
         vectors: list[list[float]] = []
         tokens = 0
         for i in range(0, len(texts), 16):
             batch = texts[i:i + 16]
             start = time.perf_counter()
             resp, attempts = self._with_retry(
-                lambda: self.client.embeddings.create(model=self.s.embedding_deployment, input=batch), purpose)
+                lambda: self.embed_client.embeddings.create(model=self.s.embedding_deployment, input=batch), purpose,
+                client_required=False)
             used = getattr(resp.usage, "total_tokens", 0) or getattr(resp.usage, "prompt_tokens", 0) or 0
             tokens += used
             vectors.extend(d.embedding for d in sorted(resp.data, key=lambda d: d.index))

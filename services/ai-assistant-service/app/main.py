@@ -44,7 +44,9 @@ def health():
         qdrant = f"error: {str(exc)[:60]}"
     return health_response({
         "vector_db": qdrant,
-        "azure_openai_config": "ok" if settings.azure_configured else "not_configured",
+        # provider/model names are shown by GET /ai/config; health values must be exactly "ok"
+        "llm_config": "ok" if settings.chat_configured else "not_configured",
+        "embedding_config": "ok" if settings.embedding_configured else "not_configured",
         "blob_storage_config": "ok" if settings.storage_connection_string else "not_configured",
         "prompts_loaded": "ok" if prompts.templates else "missing",
         "audit_store": "ok",

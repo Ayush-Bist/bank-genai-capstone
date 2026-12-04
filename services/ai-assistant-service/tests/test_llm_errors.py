@@ -105,12 +105,26 @@ def test_context_window_guard(monkeypatch):
 
 
 def test_not_configured(monkeypatch):
-    for k in ("AZURE_OPENAI_ENDPOINT", "AZURE_OPENAI_API_KEY"):
+    for k in ("AZURE_OPENAI_ENDPOINT", "AZURE_OPENAI_API_KEY", "GROQ_API_KEY"):
         monkeypatch.delenv(k, raising=False)
     llm = LLMClient(load_settings())
     with pytest.raises(LLMError) as err:
         _call(llm)
     assert err.value.code == "AI_NOT_CONFIGURED"
+
+
+def test_groq_provider_settings(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "groq")
+    monkeypatch.setenv("EMBEDDING_PROVIDER", "local")
+    monkeypatch.setenv("GROQ_API_KEY", "test-key")
+    monkeypatch.delenv("GROQ_CHAT_MODEL", raising=False)
+    monkeypatch.delenv("LOCAL_EMBEDDING_MODEL", raising=False)
+    monkeypatch.delenv("REASONING_EFFORT", raising=False)
+    s = load_settings()
+    assert s.provider_label == "Groq" and s.chat_deployment == "openai/gpt-oss-120b"
+    assert s.embedding_deployment == "BAAI/bge-small-en-v1.5" and s.reasoning_effort == "low"
+    assert s.chat_configured and s.embedding_configured and s.azure_configured
+    assert "test-key" not in str(s.public_view())  # keys never exposed by /ai/config
 
 
 def test_structured_output_validation():

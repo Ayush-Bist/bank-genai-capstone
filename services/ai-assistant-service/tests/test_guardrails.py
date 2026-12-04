@@ -62,6 +62,8 @@ def test_scope_rules(question, outcome):
     ("How can I close my account?", "policy_qa"),
     ("Can another person be a nominee on my account?", "policy_qa"),
     ("What is the bank's share price today?", "policy_qa"),
+    ("How long does the bank keep my transaction records after I close my account?", "policy_qa"),
+    ("What are my daily transaction limits?", "policy_qa"),
     ("Explain my last three transactions", "transaction_explanation"),
     ("What were my recent transfers?", "transaction_explanation"),
 ])

@@ -7,6 +7,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 ENV TIKTOKEN_CACHE_DIR=/app/.tiktoken
 # Pre-download tokenizer files at build time so token counting works without extra downloads at runtime
 RUN python -c "import tiktoken; tiktoken.get_encoding('o200k_base'); tiktoken.get_encoding('cl100k_base')"
+# Local embedding model (used when EMBEDDING_PROVIDER=local) is baked into the image: no download at runtime
+ENV FASTEMBED_CACHE_PATH=/app/.fastembed
+RUN python -c "from fastembed import TextEmbedding; TextEmbedding('BAAI/bge-small-en-v1.5')"
 COPY tests ./tests
 COPY app ./app
 # run as a non-root user; /data is the (optional) volume for file logs / audit store
