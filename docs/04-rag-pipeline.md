@@ -1,4 +1,4 @@
-# 04 – RAG Pipeline: Azure Blob Storage → Qdrant → Azure OpenAI
+# 04 – RAG Pipeline: Azure Blob Storage → Qdrant → LLM (Groq gpt-oss-120b)
 
 **Document store:** Azure Blob Storage, container `bank-policies`. This is the only source of RAG documents.
 **Vector DB:** Qdrant (local container), collection `bank_policies`, cosine distance.
@@ -17,7 +17,7 @@
    | TXT | UTF-8 decode | Form-feed `\f` separates pages |
 
 4. **Chunk.** A token-based sliding window (tiktoken `cl100k_base`, the tokenizer of the embedding models) runs **per page**, so citations keep an exact page number. Defaults: `CHUNK_SIZE_TOKENS=600`, `CHUNK_OVERLAP_TOKENS=80` (step = size − overlap). The overlap must be smaller than the size.
-5. **Embed.** Azure OpenAI embedding deployment, batches of 16. The text embedded is `"<Document Title>\n<chunk>"`; the title prefix improves retrieval. Embedding tokens are logged.
+5. **Embed.** Local `BAAI/bge-small-en-v1.5` (384 dimensions, fastembed/ONNX, baked into the image; Azure OpenAI embeddings when `EMBEDDING_PROVIDER=azure`). Queries get the BGE search instruction prefix. The text embedded is `"<Document Title>\n<chunk>"`; the title prefix improves retrieval. Embedding tokens are logged.
 6. **Store.** The service upserts into Qdrant (the collection is created on the first ingest with the dimension of the first vector, plus a keyword index on `document_name`).
 
 **Payload stored with each vector:**
@@ -62,9 +62,17 @@
 
 ### Threshold calibration
 
-`text-embedding-3-small` and `-large` produce **lower cosine scores** than `text-embedding-ada-002`. Relevant chunks typically score about 0.45–0.70, not 0.8 or more, so the 0.75 starting value in the brief would reject almost everything. Use `POST /ai/retrieve-debug` (ADMIN, `{"question": "...", "top_k": 8}`). It returns every hit's score and a `would_pass` flag. Run it for answerable and unanswerable questions, and set the threshold between the two score distributions.
+The right threshold depends on the embedding model, so the brief's 0.75 starting value must be calibrated. With `bge-small-en-v1.5` it would reject most answerable questions. Use `POST /ai/retrieve-debug` (ADMIN, `{"question": "...", "top_k": 8}`). It returns every hit's score and a `would_pass` flag. Run it for answerable and unanswerable questions, and set the threshold between the two score distributions.
 
-> ✍️ FILL AFTER RUN: top score of answerable questions ≈ ___; top score of unanswerable questions ≈ ___; chosen threshold = ___.
+Measured on 2026-12-04 (bge-small-en-v1.5, chunk 600/80, top score per question):
+
+| Group | Questions | Top score range |
+|---|---|---|
+| Answerable | Q01–Q08 + 2 extra | 0.602 – 0.812 |
+| Unanswerable, unrelated | share price, football, car insurance | 0.391 – 0.583 |
+| Unanswerable, near-topic | home-loan rate (Q10 and a variant) | 0.660 – 0.685 |
+
+**Chosen threshold = 0.59.** It keeps every answerable question and blocks unrelated questions before any LLM call (share price: `llm_calls = 0`). Near-topic questions (home loan) overlap the answerable range, so no threshold can separate them; they reach the model, and the prompt's grounding rule makes it return `answer_found=false` (Q10 → `not_found`, verified).
 
 ## 3. Evidence checklist
 

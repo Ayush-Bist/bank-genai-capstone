@@ -62,7 +62,7 @@ W, H = 1600, 1010
 p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">', DEFS,
      f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
      text(40, 38, "AI-Enabled Bank Application - Microservices Architecture", 24, "bold", NAVY, "start"),
-     text(40, 62, "Local deployment: one docker compose command  |  Azure used only for Azure OpenAI and Azure Blob Storage", 13.5, fill=GREY, anchor="start")]
+     text(40, 62, "Local deployment: one docker compose command  |  Azure Blob Storage = document store  |  LLM: Groq (Azure OpenAI quota reached)", 13.5, fill=GREY, anchor="start")]
 
 # docker compose boundary
 p.append(f'<rect x="25" y="150" width="1200" height="840" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="8 6"/>')
@@ -125,7 +125,7 @@ p.append(label(xs[3] + 345, 668, "consume + ack", color=ORANGE, size=10))
 p.append(f'<rect x="40" y="790" width="1170" height="185" rx="12" fill="#ecfdf5" stroke="{TEAL}" stroke-width="1.2"/>')
 p.append(text(55, 814, "ai-assistant-service request pipeline (POST /ai/chat, /ai/explain-transactions)", 13.5, "bold", TEAL, "start"))
 steps = [("1 Rate limit +", "input size check"), ("2 Input guardrails", "PII mask | injection | scope"), ("3 Route intent", "policy Q&A  or  transactions"),
-         ("4a RAG: embed +", "top-k Qdrant + threshold"), ("4b Tools: model calls", "get_recent_transactions"), ("5 Prompt vN +", "Azure OpenAI chat"),
+         ("4a RAG: embed +", "top-k Qdrant + threshold"), ("4b Tools: model calls", "get_recent_transactions"), ("5 Prompt vN +", "Groq gpt-oss-120b"),
          ("6 Output checks", "JSON | grounding | PII"), ("7 Audit + respond", "sources, usage, disclaimer")]
 sx, sw = 52, 135
 for i, (a, b) in enumerate(steps):
@@ -140,16 +140,16 @@ p.append(text(625, 945, "Every request: masked question, prompt version, deploym
 
 # Azure
 p.append(f'<rect x="1250" y="300" width="330" height="430" rx="16" fill="#f0f9ff" stroke="{AZ}" stroke-width="1.6"/>')
-p.append(text(1415, 330, "Microsoft Azure", 17, "bold", AZ))
-p.append(box(1275, 350, 280, 120, "Azure OpenAI", ["chat deployment (e.g. gpt-4o-mini)", "embedding deployment", "(e.g. text-embedding-3-small)",
-                                                  "content filter on"], stroke=AZ, tcolor=AZ))
+p.append(text(1415, 330, "Cloud services", 17, "bold", AZ))
+p.append(box(1275, 350, 280, 120, "Groq API (LLM)", ["chat: openai/gpt-oss-120b", "replaces Azure OpenAI", "(Azure quota reached)",
+                                                  "embeddings: local bge-small"], stroke=AZ, tcolor=AZ))
 p.append(box(1275, 520, 280, 120, "Azure Blob Storage", ["container: bank-policies", "PDF / DOCX / TXT policy docs", "(the only RAG document store)"],
              stroke=AZ, tcolor=AZ))
 p.append(text(1415, 690, "keys only in local .env (never in Git)", 11.5, fill=AZ, italic=True))
 # arrows to azure
 ai_x = xs[6] + SW
 p.append(path(f"M{ai_x},{SY + 30} L1275,{SY + 70}", color=AZ, marker="ab"))
-p.append(label(1235, 385, "chat + embeddings", color=AZ, size=10))
+p.append(label(1235, 385, "chat completions", color=AZ, size=10))
 p.append(path(f"M{ai_x},{SY + 80} L1275,560", color=AZ, marker="ab"))
 p.append(label(1235, 482, "ingest: read blobs", color=AZ, size=10))
 p.append(path(f"M{xs[5] + SW / 2},{SY + SH} L{xs[5] + SW / 2},648 L1240,648 L1275,605", color=AZ, marker="ab"))
@@ -164,7 +164,7 @@ p.append(text(lx + 80, ly + 46, "synchronous REST (timeout, JSON errors)", 11, a
 p.append(line(lx + 15, ly + 64, lx + 70, ly + 64, color=ORANGE, marker="ao", dash="6 4"))
 p.append(text(lx + 80, ly + 68, "asynchronous event (RabbitMQ)", 11, anchor="start"))
 p.append(line(lx + 15, ly + 86, lx + 70, ly + 86, color=AZ, marker="ab"))
-p.append(text(lx + 80, ly + 90, "call to Azure (OpenAI / Blob)", 11, anchor="start"))
+p.append(text(lx + 80, ly + 90, "call to cloud (Groq LLM / Azure Blob)", 11, anchor="start"))
 p.append(text(lx + 15, ly + 112, "Each service: own container, own data store, /health", 11, fill=GREY, anchor="start"))
 p.append("</svg>")
 (OUT / "architecture.svg").write_text("\n".join(p), encoding="utf-8")
@@ -213,7 +213,7 @@ q.append(diamond(C, 705, 260, 76, "Intent?", "policy Q&A vs my transactions"))
 # left branch RAG
 q.append(path(f"M{C - 130},705 L200,705 L200,745"))
 q.append(label(260, 699, "policy Q&A"))
-q.append(box(60, 745, 280, 56, "Embed question + top-k search", ["Azure OpenAI embeddings -> Qdrant"], size=12.5))
+q.append(box(60, 745, 280, 56, "Embed question + top-k search", ["local bge-small embeddings -> Qdrant"], size=12.5))
 q.append(line(200, 801, 200, 825))
 q.append(diamond(200, 862, 250, 70, "Any chunk >= threshold?"))
 q.append(path(f"M75,862 L40,862 L40,1000 L120,1000", color="#b91c1c"))
@@ -230,7 +230,7 @@ q.append(box(620, 825, 300, 70, "Ownership check + call services", ["account mus
 q.append(line(770, 895, 770, 920))
 q.append(box(620, 920, 300, 50, "Tool result -> model -> plain-language answer", [], size=12))
 # generation (centre)
-q.append(box(380, 745, 220, 100, "Prompt template vN", ["system + few-shot + context", "Azure OpenAI chat", "temp / top_p / max_tokens", "retry 429 / timeout"], fill="#e0f2fe", stroke=AZ, tcolor=AZ, size=12.5))
+q.append(box(380, 745, 220, 100, "Prompt template vN", ["system + few-shot + context", "Groq gpt-oss-120b chat", "temp / top_p / max_tokens", "retry 429 / timeout"], fill="#e0f2fe", stroke=AZ, tcolor=AZ, size=12.5))
 q.append(line(490, 845, 490, 880))
 q.append(box(380, 880, 220, 76, "Validate output", ["JSON schema (pydantic)", "cited source required", "content-filter handling"], fill="#e0f2fe", stroke=AZ, tcolor=AZ, size=12.5))
 # merge to final

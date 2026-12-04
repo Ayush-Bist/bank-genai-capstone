@@ -7,7 +7,7 @@
 </defs>
 <rect width="1600" height="1010" fill="#ffffff"/>
 <text x="40" y="38" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1f3864" text-anchor="start">AI-Enabled Bank Application - Microservices Architecture</text>
-<text x="40" y="62" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="start">Local deployment: one docker compose command  |  Azure used only for Azure OpenAI and Azure Blob Storage</text>
+<text x="40" y="62" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="start">Local deployment: one docker compose command  |  Azure Blob Storage = document store  |  LLM: Groq (Azure OpenAI quota reached)</text>
 <rect x="25" y="150" width="1200" height="840" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="8 6"/>
 <text x="45" y="175" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#475569" text-anchor="start">Docker Compose network (local machine)  -  docker compose up -d --build</text>
 <rect x="560" y="78" width="380" height="50" rx="10" fill="#eef2ff" stroke="#1f3864" stroke-width="1.6" filter="url(#s)"/>
@@ -139,7 +139,7 @@
 <line x1="767" y1="866" x2="777" y2="866" stroke="#0f766e" stroke-width="1.3" marker-end="url(#a)"/>
 <rect x="777" y="835" width="135" height="62" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" filter="url(#s)"/>
 <text x="844.5" y="857" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">5 Prompt vN +</text>
-<text x="844.5" y="875" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">Azure OpenAI chat</text>
+<text x="844.5" y="875" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">Groq gpt-oss-120b</text>
 <line x1="912" y1="866" x2="922" y2="866" stroke="#0f766e" stroke-width="1.3" marker-end="url(#a)"/>
 <rect x="922" y="835" width="135" height="62" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" filter="url(#s)"/>
 <text x="989.5" y="857" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">6 Output checks</text>
@@ -151,13 +151,13 @@
 <text x="625" y="925" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">No chunk above the similarity threshold  -&gt;  safe &#x27;not found&#x27; answer, chat model NOT called.   Injection / out-of-scope / action requests  -&gt;  blocked or refused before the model.</text>
 <text x="625" y="945" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">Every request: masked question, prompt version, deployment, token counts, sources, guardrail outcome -&gt; audit log (no unmasked PII).</text>
 <rect x="1250" y="300" width="330" height="430" rx="16" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.6"/>
-<text x="1415" y="330" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#0369a1" text-anchor="middle">Microsoft Azure</text>
+<text x="1415" y="330" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#0369a1" text-anchor="middle">Cloud services</text>
 <rect x="1275" y="350" width="280" height="120" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="1.6" filter="url(#s)"/>
-<text x="1415.0" y="372" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#0369a1" text-anchor="middle">Azure OpenAI</text>
-<text x="1415.0" y="390" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">chat deployment (e.g. gpt-4o-mini)</text>
-<text x="1415.0" y="405" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">embedding deployment</text>
-<text x="1415.0" y="420" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">(e.g. text-embedding-3-small)</text>
-<text x="1415.0" y="435" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">content filter on</text>
+<text x="1415.0" y="372" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#0369a1" text-anchor="middle">Groq API (LLM)</text>
+<text x="1415.0" y="390" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">chat: openai/gpt-oss-120b</text>
+<text x="1415.0" y="405" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">replaces Azure OpenAI</text>
+<text x="1415.0" y="420" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">(Azure quota reached)</text>
+<text x="1415.0" y="435" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">embeddings: local bge-small</text>
 <rect x="1275" y="520" width="280" height="120" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="1.6" filter="url(#s)"/>
 <text x="1415.0" y="542" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#0369a1" text-anchor="middle">Azure Blob Storage</text>
 <text x="1415.0" y="560" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">container: bank-policies</text>
@@ -165,7 +165,7 @@
 <text x="1415.0" y="590" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">(the only RAG document store)</text>
 <text x="1415" y="690" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#0369a1" text-anchor="middle" font-style="italic">keys only in local .env (never in Git)</text>
 <path d="M1203,370 L1275,410" fill="none" stroke="#0369a1" stroke-width="1.6" marker-end="url(#ab)"/>
-<rect x="1182.4" y="373" width="105.2" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="1235" y="385" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#0369a1" text-anchor="middle" font-style="italic">chat + embeddings</text>
+<rect x="1185.2" y="373" width="99.60000000000001" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="1235" y="385" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#0369a1" text-anchor="middle" font-style="italic">chat completions</text>
 <path d="M1203,420 L1275,560" fill="none" stroke="#0369a1" stroke-width="1.6" marker-end="url(#ab)"/>
 <rect x="1179.6" y="470" width="110.80000000000001" height="17" rx="4" fill="#ffffff" opacity="0.92"/><text x="1235" y="482" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#0369a1" text-anchor="middle" font-style="italic">ingest: read blobs</text>
 <path d="M957.5,440 L957.5,648 L1240,648 L1275,605" fill="none" stroke="#0369a1" stroke-width="1.6" marker-end="url(#ab)"/>
@@ -177,6 +177,6 @@
 <line x1="1265" y1="834" x2="1320" y2="834" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ao)"/>
 <text x="1330" y="838" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#0f172a" text-anchor="start">asynchronous event (RabbitMQ)</text>
 <line x1="1265" y1="856" x2="1320" y2="856" stroke="#0369a1" stroke-width="1.6" marker-end="url(#ab)"/>
-<text x="1330" y="860" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#0f172a" text-anchor="start">call to Azure (OpenAI / Blob)</text>
+<text x="1330" y="860" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#0f172a" text-anchor="start">call to cloud (Groq LLM / Azure Blob)</text>
 <text x="1265" y="882" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">Each service: own container, own data store, /health</text>
 </svg>

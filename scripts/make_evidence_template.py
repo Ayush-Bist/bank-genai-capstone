@@ -17,8 +17,8 @@ SECTIONS = [
     ("2. Azure setup", "Mandatory gate: Azure OpenAI + Blob only", [
         ("S01", "Resource group overview listing the Azure OpenAI resource and the storage account", "Azure portal > Resource groups > rg-bank-genai"),
         ("S02", "Azure OpenAI resource: Keys and Endpoint page with the ENDPOINT visible and the KEYS HIDDEN", "Azure portal > Azure OpenAI resource > Resource Management > Keys and Endpoint"),
-        ("S03", "Model deployments list showing the chat deployment and the embedding deployment (name, model, version, type)", "Azure AI Foundry portal (ai.azure.com) > Deployments"),
-        ("S04", "Content filter applied to the chat deployment (default filter, Medium for Hate/Sexual/Violence/Self-harm)", "Azure AI Foundry > Guardrails + controls > Content filters (or the deployment details)"),
+        ("S03", "NOT POSSIBLE: Azure OpenAI quota reached, no deployment could be created. Chat uses Groq openai/gpt-oss-120b; embeddings run locally. Paste instead: GET /ai/config showing llm_provider=groq and the model names", "Postman 7 AI > ADMIN AI config + prompt catalogue"),
+        ("S04", "NOT POSSIBLE: Azure OpenAI quota reached, so there is no deployment and no Azure content filter to show (see docs/06-governance.md, Output: safety)", "-"),
         ("S05", "Storage account overview (StorageV2, LRS, region)", "Azure portal > Storage account > Overview"),
         ("S06", "Container bank-policies with access level Private", "Azure portal > Storage account > Data storage > Containers"),
     ]),

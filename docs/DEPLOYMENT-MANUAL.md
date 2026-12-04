@@ -16,7 +16,8 @@ All commands are for **PowerShell in the VS Code terminal** (`Ctrl+backtick`), r
 3. **VS Code** with these extensions: *Python*, *Docker* (or *Container Tools*), and *Markdown Preview Mermaid Support*, so the diagrams in `docs/architecture.md` render.
 4. **Git** and a **GitHub or Azure DevOps** account for the repository.
 5. **Postman** (desktop app).
-6. An **Azure subscription** with access to Azure OpenAI.
+6. An **Azure subscription** (for Blob Storage) and a **Groq API key** (https://console.groq.com > API Keys).
+   Azure OpenAI is optional: this copy uses Groq because the shared Azure OpenAI quota was exhausted.
 7. *(Optional)* Azure CLI, `az --version`, if you prefer commands to the portal (see Part 3B).
 8. *(Optional)* Python 3.11+ on the host, only if you want to regenerate the sample documents or the Word template.
 
@@ -43,6 +44,12 @@ The brief says teams must **not** share a fixed document set. Personalise yours:
 4. If you renamed the bank, also replace the bank name and the assistant name ("Aurora Assist") in `prompts/*/*.yaml` and `services/api-gateway/app/static/index.html`.
 
 ## Part 3 - Azure setup
+
+> **Azure OpenAI quota reached.** In our subscription no Azure OpenAI model could be deployed (quota exhausted by many
+> participants at once). Steps 3–7 below (Azure OpenAI resource, deployments, content filter, keys) were therefore
+> **not possible**. The app uses Groq (`openai/gpt-oss-120b`) for chat and a local embedding model instead, and
+> screenshots **S03** and **S04** are marked "not possible". Do the resource group and the **storage account** (steps 1–2 and 8–11).
+> If quota becomes available later, do steps 3–7 and set `LLM_PROVIDER=azure` and `EMBEDDING_PROVIDER=azure` in `.env`.
 
 ### 3A. Azure portal (recommended)
 
@@ -114,7 +121,16 @@ You still need screenshots S01–S06 from the portal.
    powershell -ExecutionPolicy Bypass -File scripts\new-env.ps1
    ```
    It prints the generated **ADMIN password**. It's also stored in `.env` as `ADMIN_PASSWORD`.
-2. Open `.env` and paste your Azure values:
+2. Open `.env` and paste your values. Provider settings used in this copy:
+   ```
+   LLM_PROVIDER=groq
+   EMBEDDING_PROVIDER=local
+   GROQ_API_KEY=<your Groq key>
+   GROQ_CHAT_MODEL=openai/gpt-oss-120b
+   REASONING_EFFORT=low
+   LOCAL_EMBEDDING_MODEL=BAAI/bge-small-en-v1.5
+   ```
+   The Blob connection string is always required. The Azure OpenAI lines are needed only with `LLM_PROVIDER=azure`:
    ```
    AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com/
    AZURE_OPENAI_API_KEY=<key1>
@@ -124,7 +140,7 @@ You still need screenshots S01–S06 from the portal.
    AZURE_STORAGE_CONNECTION_STRING=DefaultEndpointsProtocol=https;AccountName=...;AccountKey=...;EndpointSuffix=core.windows.net
    ```
 3. Set the prices for your model in `PRICE_INPUT_PER_1M`, `PRICE_OUTPUT_PER_1M` and `PRICE_EMBEDDING_PER_1M`.
-   Get them from the Azure OpenAI pricing page (https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/) for your region and deployment type.
+   For Groq gpt-oss-120b: 0.33 / 0.71 (reported Dec 2026; confirm on https://groq.com/pricing), and 0 for local embeddings.
 4. Prove `.env` is ignored by Git:
    ```powershell
    git init
@@ -196,9 +212,10 @@ docker compose ps                   # wait until every service shows (healthy)
 4. Re-run ingestion to prove there are no duplicates. Use Postman **7 AI > Ingest** (`POST /ai/ingest`).
    Every document should show `unchanged`, with the same `collection_points_total`. **📸 S27**.
    Don't re-run the upload script for this: re-uploading a file gives it a new ETag, so it is correctly re-embedded as `updated` (its old chunks are replaced, never duplicated).
-5. **Calibrate the similarity threshold.** This matters: `text-embedding-3-*` scores are lower than ada-002, so 0.75 would reject everything.
+5. **Calibrate the similarity threshold.** This matters: the right value depends on the embedding model, and 0.75 would reject
+   most answerable questions. Already measured for `bge-small-en-v1.5`: **0.59** (see `docs/04-rag-pipeline.md`); re-check it if you change documents.
    - In Postman **7 AI > Retrieve debug**, send an answerable question (for example the minimum balance) and an unanswerable one (the share price).
-   - Pick a `SIMILARITY_THRESHOLD` between the two score ranges. The default is 0.40.
+   - Pick a `SIMILARITY_THRESHOLD` between the two score ranges (0.59 in this copy).
    - Change it in `.env`, then run `docker compose up -d ai-assistant-service`. **📸 S28**.
 6. In the web UI (log in as a customer) > **AI Assistant**:
    - Ask *"What is the minimum balance for a savings account at a metro branch?"*. **📸 S29**: the answer with citations.
@@ -344,10 +361,11 @@ Be ready for the viva questions in the brief, section 10. `docs/architecture.md`
 | Port 8080, 6333 or 15672 already in use | Change `GATEWAY_PORT` in `.env`, or stop the other program. |
 | `/health` shows `document: degraded` / `BLOB_NOT_CONFIGURED` | The connection string is missing or wrong in `.env`. Then run `docker compose up -d document-service ai-assistant-service`. |
 | `AI_DEPLOYMENT_NOT_FOUND` | The deployment name in `.env` must match the **deployment name**, not the model name; or the API version is too old. |
-| `AI_AUTH_FAILED` | The key or endpoint is wrong. The endpoint must end with `.openai.azure.com/`. |
+| `AI_AUTH_FAILED` | The key is wrong: `GROQ_API_KEY` with Groq, or the Azure key/endpoint (must end with `.openai.azure.com/`). |
+| `AI_BAD_REQUEST ... tool_use_failed` | Groq refused a required tool call. The service retries with tools optional automatically; if it persists, check the prompt. |
 | Every question returns "not found" | The threshold is too high, or ingestion hasn't run. Use **Retrieve debug** (Part 8 step 5) and check `/ai/vector-stats`. |
 | `AI_RATE_LIMITED` (429) | The per-user limit is 10/minute by design. Wait 60 s, or raise `AI_RATE_LIMIT_PER_MINUTE` for experiments only. Experiments use `/ai/experiment`, which is exempt. |
-| Azure returns 429 often | Raise the deployment's TPM quota in AI Foundry. The service already retries with back-off. |
+| The LLM returns 429 often | Groq free tier has low per-minute limits: wait, or use a paid Groq tier (Azure: raise the deployment's TPM quota). The service already retries with back-off. |
 | Changed a prompt file | Postman **7 AI > Prompts reload**, or `docker compose restart ai-assistant-service`. |
 | Start from zero | `docker compose down -v`, then `docker compose up -d --build`. |
 

@@ -1,4 +1,6 @@
-# AI-Enabled Bank Application on Microservices (Azure OpenAI + Azure Blob Storage)
+# AI-Enabled Bank Application on Microservices (LLM + Azure Blob Storage)
+
+> **Provider deviation (Azure OpenAI quota).** The brief requires Azure OpenAI as the only LLM provider. Our shared Azure subscription's Azure OpenAI quota was exhausted (many participants deploying at the same time), so no model deployment could be created. Chat therefore runs on **Groq's OpenAI-compatible API with `openai/gpt-oss-120b`**, and embeddings run **locally** with `BAAI/bge-small-en-v1.5` (fastembed/ONNX inside ai-assistant-service), because Groq has no embeddings API. **Azure Blob Storage is still the only document store.** The code keeps the Azure OpenAI client: `LLM_PROVIDER=azure` and `EMBEDDING_PROVIDER=azure` in `.env` switch back without code changes.
 
 EY AI Training, Assessment 2 (Capstone). This is a retail bank prototype built as **8 microservices**. Each service has its
 own codebase, container and data store. It includes an **AI Assistant** that:
@@ -7,7 +9,7 @@ own codebase, container and data store. It includes an **AI Assistant** that:
 - explains the logged-in customer's own transactions using **function calling**,
 - is protected by guardrails, an audit log and a per-user rate limit.
 
-Everything runs locally with **one command**. Azure is used **only** for Azure OpenAI and Blob Storage.
+Everything runs locally with **one command**. Azure is used for Blob Storage (and for Azure OpenAI when quota is available).
 
 ![Architecture](docs/diagrams/architecture.png)
 
@@ -20,13 +22,14 @@ Everything runs locally with **one command**. Azure is used **only** for Azure O
 | transaction-service | Deposit, withdraw, idempotent transfer, statement, transactional outbox | PostgreSQL `transaction-db` |
 | notification-service | Consumes `transfer.completed` / `user.login` events from RabbitMQ | PostgreSQL `notification-db` + file log |
 | document-service | ADMIN upload/list/fetch/delete of policy documents | **Azure Blob Storage** (`bank-policies`) |
-| ai-assistant-service | `/ai/chat`, RAG, prompt templates, tool calling, guardrails, audit | **Qdrant** vector DB + audit store (SQLite/JSONL) |
+| ai-assistant-service | `/ai/chat`, RAG, prompt templates, tool calling, guardrails, audit; Groq chat + local embeddings | **Qdrant** vector DB + audit store (SQLite/JSONL) |
 
 ## Prerequisites
 
 - Docker Desktop with Compose v2, and 6 GB+ RAM for Docker
 - An Azure subscription with:
-  - an **Azure OpenAI** resource with a chat deployment (e.g. `gpt-4o-mini`) and an embedding deployment (e.g. `text-embedding-3-small`)
+  - a **Groq API key** (chat model `openai/gpt-oss-120b`), or an **Azure OpenAI** resource with a chat deployment and an
+    embedding deployment when quota is available (`LLM_PROVIDER` / `EMBEDDING_PROVIDER` in `.env`)
   - a **Storage account** with a private container named `bank-policies`
 - *(optional)* Postman, Azure CLI, and Python 3.11+ (only to regenerate the sample documents)
 

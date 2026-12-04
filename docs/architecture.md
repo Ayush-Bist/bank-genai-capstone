@@ -4,7 +4,9 @@
 
 ## 1. Context
 
-Aurora Trust Bank (fictional) is replacing a monolith with microservices and adding a customer-facing AI Assistant. The prototype runs locally with **Docker Compose**. Azure is used **only** for **Azure OpenAI** (a chat deployment and an embedding deployment) and **Azure Blob Storage** (container `bank-policies`).
+Aurora Trust Bank (fictional) is replacing a monolith with microservices and adding a customer-facing AI Assistant. The prototype runs locally with **Docker Compose**. Azure is used for **Azure Blob Storage** (container `bank-policies`, the only document store).
+
+> **Provider deviation (Azure OpenAI quota).** The brief requires Azure OpenAI as the only LLM provider. Our shared Azure subscription's Azure OpenAI quota was exhausted (many participants deploying at the same time), so no model deployment could be created. Chat therefore runs on **Groq's OpenAI-compatible API with `openai/gpt-oss-120b`**, and embeddings run **locally** with `BAAI/bge-small-en-v1.5` (fastembed/ONNX inside ai-assistant-service), because Groq has no embeddings API. **Azure Blob Storage is still the only document store.** The code keeps the Azure OpenAI client: `LLM_PROVIDER=azure` and `EMBEDDING_PROVIDER=azure` in `.env` switch back without code changes.
 
 **Technology:**
 
@@ -54,7 +56,7 @@ flowchart LR
   DOC -->|upload/list| BLOB[(Azure Blob Storage bank-policies)]
   AI -->|read blobs| BLOB
   AI -->|vectors| QD[(Qdrant)]
-  AI -->|chat + embeddings| AOAI[Azure OpenAI]
+  AI -->|chat completions| AOAI[Groq API: openai/gpt-oss-120b]
   AI -->|user JWT: accounts, statement| ACC
   AI -->|user JWT| TXN
   AI --- AUD[(Audit SQLite + JSONL)]
@@ -146,7 +148,7 @@ flowchart LR
   AI -->|list + download| BL
   AI --> CMP{etag vs indexed etag}
   CMP -- unchanged --> SKIP[skip]
-  CMP -- new/changed --> EX[extract pages PDF/DOCX/TXT] --> CH[token chunks 600/80 per page] --> EM[Azure OpenAI embeddings] --> DEL[delete old chunks of doc] --> UP[(Qdrant upsert, uuid5 IDs + metadata)]
+  CMP -- new/changed --> EX[extract pages PDF/DOCX/TXT] --> CH[token chunks 600/80 per page] --> EM[local embeddings bge-small-en-v1.5] --> DEL[delete old chunks of doc] --> UP[(Qdrant upsert, uuid5 IDs + metadata)]
   CMP -- blob deleted --> PURGE[delete doc chunks]
 ```
 
@@ -172,7 +174,7 @@ flowchart LR
 **Resilience**
 
 - REST timeouts of 5s between services and 10s/120s at the gateway (the longer one for AI); upstream errors map to 503/504.
-- Azure OpenAI retries with exponential back-off.
+- LLM calls (Groq, or Azure OpenAI) retry with exponential back-off.
 - Transactional outbox and a durable queue with manual ack.
 - DB startup retry.
 - Compose health checks on every container, with `depends_on: condition: service_healthy` for startup order (databases/broker → core services → AI → gateway).

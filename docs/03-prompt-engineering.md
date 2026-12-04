@@ -1,6 +1,18 @@
 # 03 – Prompt Engineering and Azure OpenAI Model APIs
 
-## 1. Azure OpenAI integration
+## 1. LLM integration (Groq gpt-oss-120b; Azure OpenAI supported)
+
+> **Provider deviation (Azure OpenAI quota).** The brief requires Azure OpenAI as the only LLM provider. Our shared Azure subscription's Azure OpenAI quota was exhausted (many participants deploying at the same time), so no model deployment could be created. Chat therefore runs on **Groq's OpenAI-compatible API with `openai/gpt-oss-120b`**, and embeddings run **locally** with `BAAI/bge-small-en-v1.5` (fastembed/ONNX inside ai-assistant-service), because Groq has no embeddings API. **Azure Blob Storage is still the only document store.** The code keeps the Azure OpenAI client: `LLM_PROVIDER=azure` and `EMBEDDING_PROVIDER=azure` in `.env` switch back without code changes.
+
+| Variable | Use |
+|---|---|
+| `LLM_PROVIDER` | `groq` (used) or `azure` |
+| `GROQ_API_KEY` | Groq key (local `.env` only) |
+| `GROQ_CHAT_MODEL` | `openai/gpt-oss-120b` (OpenAI-compatible chat completions, tools and `json_object` supported) |
+| `REASONING_EFFORT` | `low`: gpt-oss reasons before answering; reasoning is hidden from the reply (`include_reasoning=false`) |
+| `EMBEDDING_PROVIDER` / `LOCAL_EMBEDDING_MODEL` | `local` / `BAAI/bge-small-en-v1.5` (Groq has no embeddings API) |
+
+The Azure OpenAI settings below are kept so the service can switch back when quota is available.
 
 `ai-assistant-service` uses the official `openai` Python SDK (`AzureOpenAI` client). All values come from environment variables (`.env`, never committed):
 
@@ -12,7 +24,7 @@
 | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Chat deployment name (e.g. gpt-4o-mini / gpt-4.1-mini) |
 | `AZURE_OPENAI_EMBEDDING_DEPLOYMENT` | Embedding deployment name (e.g. text-embedding-3-small) |
 
-APIs used: **chat completions** (RAG answers, tool calling, judge) and **embeddings** (ingestion and query). There is no other LLM provider. If the configuration is missing, the service still starts and AI calls return `503 AI_NOT_CONFIGURED`.
+APIs used: **chat completions** (RAG answers, tool calling, judge) on Groq, and **embeddings** (ingestion and query) computed locally. If the configuration is missing, the service still starts and AI calls return `503 AI_NOT_CONFIGURED`.
 
 ## 2. Prompts as versioned assets
 
@@ -88,7 +100,7 @@ Both are JSON-schema with `additionalProperties: false`.
 
 Function calling is safer because **the model never holds authority**. The service enforces scope, and the model can only ask.
 
-## 7. Error handling (Azure OpenAI)
+## 7. Error handling (Groq / Azure OpenAI)
 
 Implemented in `app/llm.py` (`LLMClient._with_retry`). The SDK's own retries are disabled (`max_retries=0`) so the policy is explicit:
 

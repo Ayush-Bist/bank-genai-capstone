@@ -45,7 +45,7 @@ cost/question = prompt_tokens/1e6 × P_in + completion_tokens/1e6 × P_out + emb
 cost/1,000 questions = 1,000 × average cost/question   (from the audit log)
 ```
 
-Prices are set through `PRICE_INPUT_PER_1M`, `PRICE_OUTPUT_PER_1M` and `PRICE_EMBEDDING_PER_1M`. **Check the current price for your deployed model and region on the Azure OpenAI pricing page** before you report.
+Prices are set through `PRICE_INPUT_PER_1M`, `PRICE_OUTPUT_PER_1M` and `PRICE_EMBEDDING_PER_1M`. **Model used: Groq `openai/gpt-oss-120b`** (Azure OpenAI quota was exhausted, see README). Groq raised this model's price on 1 Dec 2026 to **$0.33 per 1M input and $0.71 per 1M output tokens** (from $0.15 / $0.60); confirm on groq.com/pricing before you report. Embeddings run locally (`BAAI/bge-small-en-v1.5`), so `PRICE_EMBEDDING_PER_1M=0`. gpt-oss is a reasoning model: its hidden reasoning tokens are billed as completion tokens and are included in `usage.completion_tokens`, so `REASONING_EFFORT=low` keeps cost and latency down.
 
 **Illustrative pre-run ESTIMATE (not measured).** Assumptions: gpt-4o-mini Global Standard at $0.15 per 1M input tokens and $0.60 per 1M output tokens; text-embedding-3-small at $0.02 per 1M tokens; a typical RAG question uses about 1,600 prompt tokens (system prompt, 3 few-shot examples, 4 chunks), about 120 completion tokens and about 20 embedding tokens.
 
@@ -71,6 +71,6 @@ Guardrail refusals, injection blocks and "not found" answers cost about $0 in ch
 | Avg completion tokens per LLM request | ✍️ |
 | Cost per 1,000 questions (LLM-answered) | ✍️ $ |
 | Cost per 1,000 questions (all requests) | ✍️ $ |
-| Model and price used | ✍️ e.g. gpt-4o-mini, $0.15 / $0.60 per 1M |
+| Model and price used | Groq openai/gpt-oss-120b, $0.33 / $0.71 per 1M (embeddings local, $0) |
 
 **How the token logs changed a design decision** (viva question). ✍️ FILL AFTER RUN, for example: "the few-shot examples add about N prompt tokens per call, roughly X% of the cost, but E1 showed they improve format compliance, so we kept them; E4 showed top-k 8 doubles prompt tokens without improving accuracy, so we chose 4."
